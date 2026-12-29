@@ -55,7 +55,7 @@ Final GREEN: 12 tests executed, 12 passed, 0 failed. CI now runs the SEO suite b
 | Mobile layout | Chrome: no document overflow at 1440/768/390 on either page. Itinerary strip changed to stacked stages on tablet/phone. |
 | HTTPS | Pages API reports https_enforced=true; HTTP URL returns 301 to HTTPS. |
 | URL slugs | Existing short URLs retained; no unnecessary migration or broken post IDs. |
-| og:image | Existing journal train photograph used on both pages, absolute HTTPS URL, alt and dimensions provided. Portrait source may crop differently per sharing platform. |
+| og:image | Cádiz photograph for the journal, Tarifa photograph for the route plan, absolute HTTPS URL, alt and dimensions provided. |
 | Search Console | NOT verified. Requires the owner's verification token/account action; no token fabricated. |
 | llms.txt | Added as optional AI-oriented guidance, not a ranking guarantee. |
 

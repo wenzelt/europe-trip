@@ -115,6 +115,11 @@ for (const [language, name, foreign] of [
   }
 });
 
+// The sample post from the writing instructions, so the example there is checked as well.
+async function examplePost() {
+  return JSON.parse((await read('AGENTS.md')).match(/```json\n([\s\S]*?)```/)[1]);
+}
+
 async function validate(change) {
   const folder = await mkdtemp(join(tmpdir(), 'entries-'));
   try {
@@ -122,6 +127,7 @@ async function validate(change) {
     await mkdir(join(folder, 'scripts'));
     await copyFile(fileURLToPath(new URL('scripts/validate-content.mjs', root)), join(folder, 'scripts/validate-content.mjs'));
     const data = JSON.parse(await read('data/entries.json'));
+    data.entries = [await examplePost()]; // The journal itself may be empty.
     change(data);
     await writeFile(join(folder, 'data/entries.json'), JSON.stringify(data));
     return spawnSync(process.execPath, [join(folder, 'scripts/validate-content.mjs')], { encoding: 'utf8' });
@@ -154,7 +160,7 @@ test('the content check rejects a post without complete text in all three langua
 test('the instructions for writing posts ask for all three languages', async () => {
   const guide = await read('AGENTS.md');
   assert.match(guide, /Every post is written in German, English, and Spanish/);
-  const example = JSON.parse(guide.match(/```json\n([\s\S]*?)```/)[1]);
+  const example = await examplePost();
   for (const language of ['en', 'es']) assert.ok(example[language].title && example[language].body.length === example.body.length);
   const schema = JSON.parse(await read('data/entries.schema.json'));
   assert.ok(['en', 'es'].every(language => schema.$defs.entry.required.includes(language)));
