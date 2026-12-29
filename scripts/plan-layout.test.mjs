@@ -31,9 +31,12 @@ test('a stage can be left, and stepped through, from its details', () => {
 
 test('a stop without a night is labelled as a day stop, a longer one with its nights', () => {
   const source = html.match(/const nightsAt[\s\S]*?function stayLabel[\s\S]*?\n\}/)[0];
-  const stayLabel = runInNewContext(`${source}; stayLabel`, { Intl, Date });
+  const stayLabel = runInNewContext(`${source}; stayLabel`, { Intl, Date, siteLanguage: { current: 'de', locale: 'de-DE' } });
+  const english = runInNewContext(`${source}; stayLabel`, { Intl, Date, siteLanguage: { current: 'en', locale: 'en-GB' } });
   assert.equal(stayLabel({ type: 'visit', arrival: '2027-03-04', departure: '2027-03-04' }), '4. März · Tagesstopp');
   assert.match(stayLabel({ type: 'drive', arrival: '2027-04-12', departure: '2027-04-13' }), /· 1 Nacht$/);
+  assert.equal(english({ type: 'visit', arrival: '2027-03-04', departure: '2027-03-04' }), '4 Mar · Day stop');
+  assert.match(english({ type: 'stay', arrival: '2027-02-21', departure: '2027-03-04' }), /· 11 nights$/);
 });
 
 test('the station, night and country counts in the text match the route', async () => {

@@ -6,9 +6,40 @@ const errors = [];
 const allowedStatuses = new Set(['idee', 'geplant', 'unterwegs', 'besucht']);
 const ids = new Set();
 const routeOrders = new Set();
+const isText = value => typeof value === 'string' && value.trim().length > 0;
+
+const TRANSLATIONS = ['en', 'es'];
+
+// Every post is German with a complete English and Spanish version in "en" and "es".
+function checkTranslation(entry, prefix, language) {
+  const translation = entry[language];
+  const path = `${prefix}.${language}`;
+  if (!translation) {
+    errors.push(`${path} fehlt: Jeder Eintrag braucht deutschen, englischen und spanischen Text.`);
+    return;
+  }
+  for (const field of ['title', 'summary']) {
+    if (!isText(translation[field])) errors.push(`${path}.${field} ist erforderlich.`);
+  }
+  if (!isText(translation.location?.name) || !isText(translation.location?.country)) errors.push(`${path}.location benötigt name und country.`);
+  if (entry.location?.region && !isText(translation.location?.region)) errors.push(`${path}.location.region fehlt.`);
+  for (const field of ['body', 'highlights', 'tags']) {
+    if (!Array.isArray(translation[field]) || !translation[field].every(isText) || translation[field].length !== entry[field]?.length) {
+      errors.push(`${path}.${field} braucht zu jedem deutschen Element genau eine Übersetzung.`);
+    }
+  }
+  const others = [entry, ...TRANSLATIONS.filter(other => other !== language).map(other => entry[other])].filter(Boolean);
+  if (others.some(other => other.summary === translation.summary || JSON.stringify(other.body) === JSON.stringify(translation.body))) {
+    errors.push(`${path} wiederholt den Text einer anderen Sprache, statt ihn zu übersetzen.`);
+  }
+}
 
 if (data.schema_version !== 1) errors.push('schema_version muss 1 sein.');
 if (!data.trip?.title || !data.trip?.home) errors.push('trip.title und trip.home sind erforderlich.');
+for (const language of TRANSLATIONS) {
+  const trip = data.trip?.[language];
+  if (!isText(trip?.title) || !isText(trip?.subtitle)) errors.push(`trip.${language}.title und trip.${language}.subtitle sind erforderlich.`);
+}
 if (!Array.isArray(data.entries)) errors.push('entries muss ein Array sein.');
 
 for (const [index, entry] of (data.entries || []).entries()) {
@@ -35,8 +66,9 @@ for (const [index, entry] of (data.entries || []).entries()) {
   for (const field of ['highlights', 'tags', 'gallery', 'links']) {
     if (!Array.isArray(entry[field])) errors.push(`${prefix}.${field} muss ein Array sein.`);
   }
+  for (const language of TRANSLATIONS) checkTranslation(entry, prefix, language);
   for (const link of (entry.links || [])) {
-    if (!link?.label || !/^https:\/\//.test(link.url || '')) errors.push(`${prefix}.links enthält keinen gültigen HTTPS-Link.`);
+    if (!link?.label || !link.label_en || !link.label_es || !/^https:\/\//.test(link.url || '')) errors.push(`${prefix}.links braucht label, label_en, label_es und eine HTTPS-Adresse.`);
   }
 }
 

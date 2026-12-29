@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elternzeit-Roadtrip 2027 · München, Spanien & Algarve</title>
-  <meta name="description" content="Elternzeit-Routenentwurf vom 8. Februar bis 25. April 2027 mit Alhambra, Kite-Woche in Tarifa, Ostern in Cádiz, Algarve, Extremadura und Andorra.">
+  <meta name="description" content="Elternzeit-Routenentwurf vom 8. Februar bis 25. April 2027 mit Alhambra, Kite-Woche in Tarifa, Ostern in Cádiz, Algarve, Extremadura und Andorra." data-en-content="Draft parental-leave route from 8 February to 25 April 2027 with the Alhambra, a kite week in Tarifa, Easter in Cádiz, the Algarve, Extremadura and Andorra." data-es-content="Borrador de la ruta del permiso parental del 8 de febrero al 25 de abril de 2027: la Alhambra, una semana de kitesurf en Tarifa, Pascua en Cádiz, el Algarve, Extremadura y Andorra.">
   <link rel="canonical" href="https://wenzelt.github.io/europe-trip/plan.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Elternzeit-Roadtrip 2027 · Spanien &amp; Algarve">
@@ -22,7 +22,7 @@
       "name": "Elternzeit-Roadtrip 2027 · München, Spanien & Algarve",
       "url": "https://wenzelt.github.io/europe-trip/plan.html",
       "description": "Noch nicht gebuchter Routenentwurf vom 8. Februar bis 25. April 2027 mit 28 Stationen und 76 Nächten.",
-      "inLanguage": "de",
+      "inLanguage": ["de", "en", "es"],
       "relatedLink": "https://wenzelt.github.io/europe-trip/"
     }
   </script>
@@ -31,6 +31,7 @@
   <link rel="preload" href="./assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts.css">
+  <script src="./language.js"></script>
   <script>
     // Apply the saved/system theme before the page paints.
     try {
@@ -49,40 +50,44 @@
 <body>
 
 <header id="bar">
-  <a class="back-link" href="./"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Journal</a>
-  <button type="button" id="btn-theme" class="icon-button" aria-label="Dunkles Farbschema" aria-pressed="false">
+  <a class="back-link" href="./"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-en="Journal" data-es="Diario">Journal</span></a>
+  <div class="bar-actions">
+  <div class="language-picker"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span id="language-code" aria-hidden="true">EN</span><select id="language-select" aria-label="Sprache" data-en-aria-label="Language" data-es-aria-label="Idioma"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select></div>
+  <button type="button" id="btn-theme" class="icon-button" aria-label="Dunkles Farbschema" data-en-aria-label="Dark theme" data-es-aria-label="Tema oscuro" aria-pressed="false">
     <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
     <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
   </button>
+  </div>
 </header>
 
-<div id="map" role="region" aria-label="Routenkarte"></div>
+<div id="map" role="region" aria-label="Routenkarte" data-en-aria-label="Route map" data-es-aria-label="Mapa de la ruta"></div>
 
 <main id="panel">
   <section id="view-list" aria-labelledby="plan-title">
-    <h1 id="plan-title">Spanien &amp; Algarve</h1>
-    <p class="facts"><strong>8. Februar – 25. April 2027</strong><br><span id="stop-count">28</span> Stationen, <span id="night-counter">76</span> Nächte, <span id="country-count">6</span> Länder</p>
-    <nav id="itinerary" aria-label="Geplante Etappen"></nav>
-    <p class="note">Routenentwurf, noch nicht gebucht. Mit dem Hyundai ab München, ohne Flüge, mit zwei Puffertagen bis 27. April. Die Linien verbinden die Stationen schematisch und zeigen keine berechnete Straßenroute.</p>
+    <h1 id="plan-title" data-en="Spain &amp; Algarve" data-es="España y Algarve">Spanien &amp; Algarve</h1>
+    <p class="facts"><strong data-en="8 February – 25 April 2027" data-es="8 de febrero – 25 de abril de 2027">8. Februar – 25. April 2027</strong><br><span id="stop-count">28</span> <span data-en="stops," data-es="paradas,">Stationen,</span> <span id="night-counter">76</span> <span data-en="nights," data-es="noches,">Nächte,</span> <span id="country-count">6</span> <span data-en="countries" data-es="países">Länder</span></p>
+    <nav id="itinerary" aria-label="Geplante Etappen" data-en-aria-label="Planned stops" data-es-aria-label="Paradas previstas"></nav>
+    <p class="note" data-en="A draft route, nothing booked yet. By Hyundai from Munich, no flights, with two spare days until 27 April. The lines connect the stops schematically and do not show a calculated driving route." data-es="Borrador de la ruta, aún sin reservas. Con el Hyundai desde Múnich, sin vuelos y con dos días de margen hasta el 27 de abril. Las líneas unen las paradas de forma esquemática y no muestran una ruta calculada por carretera.">Routenentwurf, noch nicht gebucht. Mit dem Hyundai ab München, ohne Flüge, mit zwei Puffertagen bis 27. April. Die Linien verbinden die Stationen schematisch und zeigen keine berechnete Straßenroute.</p>
   </section>
 
   <section id="view-stop" aria-labelledby="p-name" tabindex="-1" hidden>
-    <button type="button" class="text-button" id="btn-all"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Alle Etappen</button>
-    <p class="p-num" id="p-num">Station 1 von 28</p>
+    <button type="button" class="text-button" id="btn-all"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-en="All stops" data-es="Todas las paradas">Alle Etappen</span></button>
+    <p class="p-num" id="p-num" data-en="Stop 1 of 28" data-es="Parada 1 de 28">Station 1 von 28</p>
     <h2 class="p-name" id="p-name">München</h2>
     <p class="p-stay" id="p-stay">8. Feb.</p>
     <p id="p-desc"></p>
-    <h2>Ideen vor Ort</h2>
+    <h2 data-en="Ideas for your stay" data-es="Ideas para la visita">Ideen vor Ort</h2>
     <ul class="p-activities" id="p-activities"></ul>
-    <p class="note">Unverbindliche Vorschläge. Öffnungszeiten, Tickets, Zugänglichkeit und Wetter vorab prüfen.</p>
-    <a class="p-wiki" id="p-wiki" href="https://en.wikipedia.org/wiki/Munich" target="_blank" rel="noopener noreferrer">Mehr zum Ort bei Wikipedia</a>
+    <p class="note" data-en="Suggestions only. Check opening times, tickets, accessibility and weather in advance." data-es="Son solo sugerencias. Conviene comprobar antes horarios, entradas, accesibilidad y tiempo.">Unverbindliche Vorschläge. Öffnungszeiten, Tickets, Zugänglichkeit und Wetter vorab prüfen.</p>
+    <a class="p-wiki" id="p-wiki" href="https://en.wikipedia.org/wiki/Munich" target="_blank" rel="noopener noreferrer" data-en="More about this place on Wikipedia" data-es="Más sobre este lugar en Wikipedia">Mehr zum Ort bei Wikipedia</a>
     <div class="stop-nav">
-      <button type="button" class="button" id="btn-prev">Zurück</button>
-      <button type="button" class="button" id="btn-next">Weiter</button>
+      <button type="button" class="button" id="btn-prev" data-en="Back" data-es="Anterior">Zurück</button>
+      <button type="button" class="button" id="btn-next" data-en="Next" data-es="Siguiente">Weiter</button>
     </div>
   </section>
 </main>
 
+<script>siteLanguage.start();</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const ROUTE = [
@@ -100,9 +105,27 @@ const ROUTE = [
     "departure": "2027-02-08",
     "country": "Deutschland",
     "countryCode": "DE",
-    "wiki": "https://en.wikipedia.org/wiki/Munich",
+    "wiki": "https://de.wikipedia.org/wiki/M%C3%BCnchen",
     "coordinateSource": "https://en.wikipedia.org/wiki/Munich",
-    "desc": "Wir planen den Aufbruch ab München nach der Rückkehr aus den USA und dem Theaterbesuch in Augsburg. Erste Zwischenübernachtung: Bern."
+    "desc": "Wir planen den Aufbruch ab München nach der Rückkehr aus den USA und dem Theaterbesuch in Augsburg. Erste Zwischenübernachtung: Bern.",
+    "en": {
+      "name": "Munich",
+      "desc": "We plan to set off from Munich after returning from the USA and a theatre visit in Augsburg. First overnight stop: Bern.",
+      "activities": [
+        "Take a short walk through the Hofgarten before leaving, if the schedule allows.",
+        "Pick up food for the first leg at the Viktualienmarkt."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Munich"
+    },
+    "es": {
+      "name": "Múnich",
+      "desc": "Salimos de Múnich tras volver de Estados Unidos y de una visita al teatro en Augsburgo. Primera noche en ruta: Berna.",
+      "activities": [
+        "Dar un paseo corto por el Hofgarten antes de salir, si el horario lo permite.",
+        "Comprar provisiones para la primera etapa en el Viktualienmarkt."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/M%C3%BAnich"
+    }
   },
   {
     "n": 2,
@@ -118,9 +141,27 @@ const ROUTE = [
     "departure": "2027-02-09",
     "country": "Schweiz",
     "countryCode": "CH",
-    "wiki": "https://en.wikipedia.org/wiki/Bern",
+    "wiki": "https://de.wikipedia.org/wiki/Bern",
     "coordinateSource": "https://en.wikipedia.org/wiki/Bern",
-    "desc": "Eine Nacht in Bern auf der Anreise nach Südspanien."
+    "desc": "Eine Nacht in Bern auf der Anreise nach Südspanien.",
+    "en": {
+      "name": "Bern",
+      "desc": "One night in Bern on the way to southern Spain.",
+      "activities": [
+        "Stroll under the old town arcades to the Zytglogge clock tower – a short break after the drive.",
+        "Look down on the bend of the Aare from the Münsterplattform."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Bern"
+    },
+    "es": {
+      "name": "Berna",
+      "desc": "Una noche en Berna de camino al sur de España.",
+      "activities": [
+        "Pasear bajo los soportales del casco antiguo hasta el Zytglogge, una pausa corta después del viaje.",
+        "Mirar la curva del río Aar desde la Münsterplattform."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Berna"
+    }
   },
   {
     "n": 3,
@@ -136,9 +177,27 @@ const ROUTE = [
     "departure": "2027-02-10",
     "country": "Frankreich",
     "countryCode": "FR",
-    "wiki": "https://en.wikipedia.org/wiki/Lyon",
+    "wiki": "https://de.wikipedia.org/wiki/Lyon",
     "coordinateSource": "https://en.wikipedia.org/wiki/Lyon",
-    "desc": "Eine Übernachtung in Lyon, bevor wir weiter Richtung Mittelmeer fahren."
+    "desc": "Eine Übernachtung in Lyon, bevor wir weiter Richtung Mittelmeer fahren.",
+    "en": {
+      "name": "Lyon",
+      "desc": "One night in Lyon before we drive on towards the Mediterranean.",
+      "activities": [
+        "Take a short evening walk through Vieux Lyon and along the Saône.",
+        "Stop for pastries at a boulangerie in the old town."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Lyon"
+    },
+    "es": {
+      "name": "Lyon",
+      "desc": "Una noche en Lyon antes de seguir hacia el Mediterráneo.",
+      "activities": [
+        "Dar un pequeño paseo al atardecer por Vieux Lyon y la orilla del Saona.",
+        "Hacer una pausa con algo dulce en una panadería del casco antiguo."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Lyon"
+    }
   },
   {
     "n": 4,
@@ -154,9 +213,27 @@ const ROUTE = [
     "departure": "2027-02-11",
     "country": "Frankreich",
     "countryCode": "FR",
-    "wiki": "https://en.wikipedia.org/wiki/Montpellier",
+    "wiki": "https://de.wikipedia.org/wiki/Montpellier",
     "coordinateSource": "https://en.wikipedia.org/wiki/Montpellier",
-    "desc": "Zwischenstopp am Mittelmeer mit Zeit für einen Spaziergang."
+    "desc": "Zwischenstopp am Mittelmeer mit Zeit für einen Spaziergang.",
+    "en": {
+      "name": "Montpellier",
+      "desc": "A stopover near the Mediterranean with time for a walk.",
+      "activities": [
+        "Wander from the Place de la Comédie through the lanes of the Écusson.",
+        "Take a quiet break outdoors on the Promenade du Peyrou."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Montpellier"
+    },
+    "es": {
+      "name": "Montpellier",
+      "desc": "Parada cerca del Mediterráneo con tiempo para un paseo.",
+      "activities": [
+        "Pasear desde la Place de la Comédie por las callejuelas del Écusson.",
+        "Hacer una pausa tranquila al aire libre en la Promenade du Peyrou."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Montpellier"
+    }
   },
   {
     "n": 5,
@@ -172,9 +249,27 @@ const ROUTE = [
     "departure": "2027-02-12",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Girona",
+    "wiki": "https://de.wikipedia.org/wiki/Girona",
     "coordinateSource": "https://en.wikipedia.org/wiki/Girona",
-    "desc": "Erste Nacht in Spanien auf dem Weg zur sonnigeren Küste."
+    "desc": "Erste Nacht in Spanien auf dem Weg zur sonnigeren Küste.",
+    "en": {
+      "name": "Girona / Costa Brava",
+      "desc": "First night in Spain on the way to the sunnier coast.",
+      "activities": [
+        "See the colourful houses on the Onyar from Girona’s bridges.",
+        "Stroll through El Call, the Jewish quarter; consider a baby carrier for the narrow lanes."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Girona"
+    },
+    "es": {
+      "name": "Girona / Costa Brava",
+      "desc": "Primera noche en España, camino de la costa más soleada.",
+      "activities": [
+        "Ver las casas de colores del Onyar desde los puentes de Girona.",
+        "Pasear por el barrio judío, El Call; para las calles estrechas puede ser mejor un portabebés."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Gerona"
+    }
   },
   {
     "n": 6,
@@ -190,9 +285,27 @@ const ROUTE = [
     "departure": "2027-02-14",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Pe%C3%B1%C3%ADscola",
+    "wiki": "https://de.wikipedia.org/wiki/Pe%C3%B1%C3%ADscola",
     "coordinateSource": "https://en.wikipedia.org/wiki/Pe%C3%B1%C3%ADscola",
-    "desc": "Zwei Nächte an der Küste zum Ankommen, Bummeln und Kochen."
+    "desc": "Zwei Nächte an der Küste zum Ankommen, Bummeln und Kochen.",
+    "en": {
+      "name": "Peñíscola",
+      "desc": "Two nights on the coast to settle in, wander and cook.",
+      "activities": [
+        "Walk along Playa Norte and enjoy the view of Peñíscola castle.",
+        "If there is time, walk up into the old town; expect slopes and cobblestones."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Pe%C3%B1%C3%ADscola"
+    },
+    "es": {
+      "name": "Peñíscola",
+      "desc": "Dos noches en la costa para llegar con calma, pasear y cocinar.",
+      "activities": [
+        "Caminar por la playa Norte y disfrutar de la vista del castillo de Peñíscola.",
+        "Si hay tiempo, subir al casco antiguo; hay cuestas y calles empedradas."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Pe%C3%B1%C3%ADscola"
+    }
   },
   {
     "n": 7,
@@ -210,9 +323,31 @@ const ROUTE = [
     "departure": "2027-02-18",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Valencia",
+    "wiki": "https://de.wikipedia.org/wiki/Valencia",
     "coordinateSource": "https://en.wikipedia.org/wiki/Valencia",
-    "desc": "Vier Nächte für Stadt, Parks, Museen, Essen und Meer, noch vor dem großen Andrang zu den Fallas Mitte März."
+    "desc": "Vier Nächte für Stadt, Parks, Museen, Essen und Meer, noch vor dem großen Andrang zu den Fallas Mitte März.",
+    "en": {
+      "name": "Valencia and surroundings",
+      "desc": "Four nights for the city, parks, museums, food and the sea, before the big crowds of the Fallas in mid-March.",
+      "activities": [
+        "Walk through the Ciudad de las Artes y las Ciencias and see the buildings from outside.",
+        "Take a green break from the city in Valencia’s Turia park.",
+        "Visit the Mercado Central market hall if it is open on the day.",
+        "In good weather, walk along the Malvarrosa seafront."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Valencia"
+    },
+    "es": {
+      "name": "Valencia y alrededores",
+      "desc": "Cuatro noches para la ciudad, los parques, los museos, la comida y el mar, antes de la gran afluencia de las Fallas a mediados de marzo.",
+      "activities": [
+        "Pasear por la Ciudad de las Artes y las Ciencias y ver los edificios por fuera.",
+        "Hacer una pausa verde en el Jardín del Turia de Valencia.",
+        "Visitar el Mercado Central si está abierto ese día.",
+        "Con buen tiempo, pasear por el paseo marítimo de la Malvarrosa."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Valencia"
+    }
   },
   {
     "n": 8,
@@ -228,9 +363,27 @@ const ROUTE = [
     "departure": "2027-02-21",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Alicante",
+    "wiki": "https://de.wikipedia.org/wiki/Alicante",
     "coordinateSource": "https://en.wikipedia.org/wiki/Alicante",
-    "desc": "Drei Nächte für Strandspaziergänge, Cafés und möglichst viel Sonne."
+    "desc": "Drei Nächte für Strandspaziergänge, Cafés und möglichst viel Sonne.",
+    "en": {
+      "name": "Alicante / Playa de San Juan",
+      "desc": "Three nights for beach walks, cafés and as much sun as possible.",
+      "activities": [
+        "Stroll along the Explanada de España in Alicante with a café stop.",
+        "Walk by the sea at Playa de San Juan, without planning on a swim."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Alicante"
+    },
+    "es": {
+      "name": "Alicante / Playa de San Juan",
+      "desc": "Tres noches para pasear por la playa, ir de cafés y disfrutar de todo el sol posible.",
+      "activities": [
+        "Pasear por la Explanada de España en Alicante y parar en un café.",
+        "Caminar junto al mar en la playa de San Juan, sin contar con bañarse."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Alicante"
+    }
   },
   {
     "n": 9,
@@ -246,9 +399,27 @@ const ROUTE = [
     "departure": "2027-03-04",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Almer%C3%ADa",
+    "wiki": "https://de.wikipedia.org/wiki/Almer%C3%ADa",
     "coordinateSource": "https://en.wikipedia.org/wiki/Almer%C3%ADa",
-    "desc": "Elf Nächte an der vergleichsweise trockenen Küste: Meer, Cabo-de-Gata-Wanderungen, Lesen und Zeit zum Kochen. Almería-Stadt ist die vorgeschlagene Basis; San José bleibt eine Alternative nach Prüfung der Winterinfrastruktur."
+    "desc": "Elf Nächte an der vergleichsweise trockenen Küste: Meer, Cabo-de-Gata-Wanderungen, Lesen und Zeit zum Kochen. Almería-Stadt ist die vorgeschlagene Basis; San José bleibt eine Alternative nach Prüfung der Winterinfrastruktur.",
+    "en": {
+      "name": "Almería / Cabo de Gata",
+      "desc": "Eleven nights on a comparatively dry coast: the sea, hikes in Cabo de Gata, reading and time to cook. The city of Almería is the suggested base; San José remains an alternative once we have checked what is open in winter.",
+      "activities": [
+        "Walk through Almería’s old town around the cathedral.",
+        "In calm weather, take a short trip to the seafront of San José in Cabo de Gata."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Almer%C3%ADa"
+    },
+    "es": {
+      "name": "Almería / Cabo de Gata",
+      "desc": "Once noches en una costa relativamente seca: mar, senderismo en Cabo de Gata, lectura y tiempo para cocinar. La base propuesta es la ciudad de Almería; San José queda como alternativa cuando sepamos qué está abierto en invierno.",
+      "activities": [
+        "Pasear por el casco antiguo de Almería, alrededor de la catedral.",
+        "Con tiempo tranquilo, hacer una escapada corta al paseo marítimo de San José, en Cabo de Gata."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Almer%C3%ADa"
+    }
   },
   {
     "n": 10,
@@ -264,9 +435,27 @@ const ROUTE = [
     "departure": "2027-03-04",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Guadix",
+    "wiki": "https://de.wikipedia.org/wiki/Guadix_(Granada)",
     "coordinateSource": "https://en.wikipedia.org/wiki/Guadix",
-    "desc": "Pause auf der kurzen Fahrt von Almería nach Granada. Guadix ist für seine bewohnten Höhlenhäuser bekannt."
+    "desc": "Pause auf der kurzen Fahrt von Almería nach Granada. Guadix ist für seine bewohnten Höhlenhäuser bekannt.",
+    "en": {
+      "name": "Guadix",
+      "desc": "A break on the short drive from Almería to Granada. Guadix is known for its cave houses, where people still live.",
+      "activities": [
+        "Walk through the cave quarter Barrio de las Cuevas and look out over the white chimneys.",
+        "Have a lunch break in front of Guadix cathedral."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Guadix"
+    },
+    "es": {
+      "name": "Guadix",
+      "desc": "Pausa en el corto trayecto de Almería a Granada. Guadix es conocida por sus casas cueva habitadas.",
+      "activities": [
+        "Pasear por el Barrio de las Cuevas y mirar las chimeneas blancas.",
+        "Hacer la pausa de mediodía frente a la catedral de Guadix."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Guadix"
+    }
   },
   {
     "n": 11,
@@ -283,9 +472,29 @@ const ROUTE = [
     "departure": "2027-03-07",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Granada",
+    "wiki": "https://de.wikipedia.org/wiki/Granada",
     "coordinateSource": "https://en.wikipedia.org/wiki/Granada",
-    "desc": "Drei Nächte für die Alhambra und die Altstadt. Tickets für die Alhambra früh buchen: Sie gelten für eine feste Zeit in den Nasridenpalästen, und auch Kinder brauchen ein eigenes Ticket. Anfang März kann es hier noch kühl sein."
+    "desc": "Drei Nächte für die Alhambra und die Altstadt. Tickets für die Alhambra früh buchen: Sie gelten für eine feste Zeit in den Nasridenpalästen, und auch Kinder brauchen ein eigenes Ticket. Anfang März kann es hier noch kühl sein.",
+    "en": {
+      "name": "Granada / Alhambra",
+      "desc": "Three nights for the Alhambra and the old town. Book Alhambra tickets early: they are for a fixed time in the Nasrid Palaces, and children need their own ticket too. It can still be cool here in early March.",
+      "activities": [
+        "Visit the Alhambra with the Nasrid Palaces and the Generalife; bring ID and tickets booked in advance.",
+        "Walk up through the Albaicín to the Mirador de San Nicolás for the view of the Alhambra; consider a baby carrier for the steep lanes.",
+        "Take a quiet break on the Paseo de los Tristes below the Alhambra."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Granada"
+    },
+    "es": {
+      "name": "Granada / Alhambra",
+      "desc": "Tres noches para la Alhambra y el casco antiguo. Conviene reservar pronto las entradas de la Alhambra: tienen una hora fija para los Palacios Nazaríes, y los niños también necesitan la suya. A principios de marzo aún puede hacer fresco.",
+      "activities": [
+        "Visitar la Alhambra con los Palacios Nazaríes y el Generalife; llevar la documentación y las entradas reservadas.",
+        "Subir por el Albaicín hasta el Mirador de San Nicolás para ver la Alhambra; para las cuestas puede ser mejor un portabebés.",
+        "Hacer una pausa tranquila en el Paseo de los Tristes, al pie de la Alhambra."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Granada"
+    }
   },
   {
     "n": 12,
@@ -303,9 +512,31 @@ const ROUTE = [
     "departure": "2027-03-15",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Torrox",
+    "wiki": "https://de.wikipedia.org/wiki/Torrox",
     "coordinateSource": "https://en.wikipedia.org/wiki/Torrox",
-    "desc": "Acht Nächte mit dem Meer vor der Tür. Zeit für Wanderungen, Cafés, Joggen, Bücher und Videoschnitt; Ausflüge in die Berge nach Wetterlage."
+    "desc": "Acht Nächte mit dem Meer vor der Tür. Zeit für Wanderungen, Cafés, Joggen, Bücher und Videoschnitt; Ausflüge in die Berge nach Wetterlage.",
+    "en": {
+      "name": "Torrox Costa / Nerja",
+      "desc": "Eight nights with the sea on the doorstep. Time for hikes, cafés, running, books and video editing; trips into the mountains depending on the weather.",
+      "activities": [
+        "Walk along the Torrox Costa promenade to the lighthouse, with regular breaks.",
+        "Explore the Balcón de Europa and the old town lanes around it in Nerja.",
+        "Set aside half a day for Frigiliana; a baby carrier suits the steep lanes better.",
+        "Spend a quiet day sitting on Burriana beach and watching the sea."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Torrox"
+    },
+    "es": {
+      "name": "Torrox Costa / Nerja",
+      "desc": "Ocho noches con el mar en la puerta. Tiempo para senderismo, cafés, correr, leer y montar vídeos; excursiones a la montaña según el tiempo.",
+      "activities": [
+        "Caminar por el paseo marítimo de Torrox Costa hasta el faro, con pausas frecuentes.",
+        "Descubrir en Nerja el Balcón de Europa y las calles del casco antiguo.",
+        "Reservar medio día para Frigiliana; las cuestas se llevan mejor con un portabebés.",
+        "Pasar un día tranquilo en la playa de Burriana mirando el mar."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Torrox"
+    }
   },
   {
     "n": 13,
@@ -323,9 +554,31 @@ const ROUTE = [
     "departure": "2027-03-18",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Seville",
+    "wiki": "https://de.wikipedia.org/wiki/Sevilla",
     "coordinateSource": "https://en.wikipedia.org/wiki/Seville",
-    "desc": "Drei Nächte für spanische Küche, Museen, Cafés und Stadtspaziergänge vor der Karwoche."
+    "desc": "Drei Nächte für spanische Küche, Museen, Cafés und Stadtspaziergänge vor der Karwoche.",
+    "en": {
+      "name": "Seville",
+      "desc": "Three nights for Spanish food, museums, cafés and city walks before Holy Week.",
+      "activities": [
+        "Explore the Plaza de España and the Parque de María Luisa in short walks.",
+        "Wander through Triana and take a break by the Guadalquivir.",
+        "Consider a visit to the Real Alcázar; check entry times and tickets in advance.",
+        "Discover the lanes of Santa Cruz early in the day, without a full programme."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Seville"
+    },
+    "es": {
+      "name": "Sevilla",
+      "desc": "Tres noches para la cocina española, los museos, los cafés y los paseos por la ciudad antes de la Semana Santa.",
+      "activities": [
+        "Descubrir la Plaza de España y el Parque de María Luisa en paseos cortos.",
+        "Pasear por Triana y hacer una pausa junto al Guadalquivir.",
+        "Valorar una visita al Real Alcázar; consultar antes horarios y entradas.",
+        "Recorrer temprano las calles de Santa Cruz, sin llenar el día de planes."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Sevilla"
+    }
   },
   {
     "n": 14,
@@ -341,9 +594,27 @@ const ROUTE = [
     "departure": "2027-03-18",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Arcos_de_la_Frontera",
+    "wiki": "https://de.wikipedia.org/wiki/Arcos_de_la_Frontera",
     "coordinateSource": "https://es.wikipedia.org/wiki/Arcos_de_la_Frontera",
-    "desc": "Mittagspause auf der Fahrt von Sevilla in die Berge. Das weiße Dorf liegt auf einem Felsrücken über dem Río Guadalete."
+    "desc": "Mittagspause auf der Fahrt von Sevilla in die Berge. Das weiße Dorf liegt auf einem Felsrücken über dem Río Guadalete.",
+    "en": {
+      "name": "Arcos de la Frontera",
+      "desc": "A lunch break on the drive from Seville into the mountains. The white village sits on a ridge of rock above the Río Guadalete.",
+      "activities": [
+        "Look over the cliff edge into the Guadalete valley from the Plaza del Cabildo.",
+        "Wander through the narrow white lanes of the old town; better to park the car below."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Arcos_de_la_Frontera"
+    },
+    "es": {
+      "name": "Arcos de la Frontera",
+      "desc": "Pausa de mediodía en el camino de Sevilla a la sierra. El pueblo blanco se alza sobre una peña que domina el río Guadalete.",
+      "activities": [
+        "Asomarse desde la Plaza del Cabildo al valle del Guadalete.",
+        "Pasear por las estrechas calles blancas del casco antiguo; mejor aparcar el coche más abajo."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Arcos_de_la_Frontera"
+    }
   },
   {
     "n": 15,
@@ -360,9 +631,29 @@ const ROUTE = [
     "departure": "2027-03-20",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Grazalema",
+    "wiki": "https://de.wikipedia.org/wiki/Grazalema",
     "coordinateSource": "https://es.wikipedia.org/wiki/Grazalema",
-    "desc": "Zwei Nächte im weißen Bergdorf zum Wandern, bevor es an den Atlantik geht. Die Gegend ist sehr regenreich: Regenjacken gehören ins Gepäck, wir bleiben auch bei Regen."
+    "desc": "Zwei Nächte im weißen Bergdorf zum Wandern, bevor es an den Atlantik geht. Die Gegend ist sehr regenreich: Regenjacken gehören ins Gepäck, wir bleiben auch bei Regen.",
+    "en": {
+      "name": "Grazalema",
+      "desc": "Two nights in the white mountain village for hiking before we head to the Atlantic. The area gets a lot of rain, so we are packing rain jackets and staying whatever the weather.",
+      "activities": [
+        "Walk through the village and to one of the viewpoints above the valley.",
+        "Pick a hike in the Sierra de Grazalema nature park; the Pinsapar trail needs a permit in advance.",
+        "In good weather, drive over the Puerto de las Palomas pass to Zahara de la Sierra."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Grazalema"
+    },
+    "es": {
+      "name": "Grazalema",
+      "desc": "Dos noches en el pueblo blanco de montaña para hacer senderismo antes de ir al Atlántico. Es una zona muy lluviosa: llevamos chubasqueros y nos quedamos aunque llueva.",
+      "activities": [
+        "Pasear por el pueblo y hasta uno de los miradores sobre el valle.",
+        "Elegir una ruta en el Parque Natural Sierra de Grazalema; el sendero del Pinsapar requiere un permiso previo.",
+        "Con buen tiempo, cruzar el Puerto de las Palomas hasta Zahara de la Sierra."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Grazalema"
+    }
   },
   {
     "n": 16,
@@ -380,9 +671,31 @@ const ROUTE = [
     "departure": "2027-03-27",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Tarifa",
+    "wiki": "https://de.wikipedia.org/wiki/Tarifa",
     "coordinateSource": "https://en.wikipedia.org/wiki/Tarifa",
-    "desc": "Sieben Nächte am Atlantik für Wind- und Kitesurfen. Verleihmöglichkeiten und Wetter müssen für März 2027 noch bestätigt werden; so bleiben mehrere mögliche Windtage."
+    "desc": "Sieben Nächte am Atlantik für Wind- und Kitesurfen. Verleihmöglichkeiten und Wetter müssen für März 2027 noch bestätigt werden; so bleiben mehrere mögliche Windtage.",
+    "en": {
+      "name": "Tarifa",
+      "desc": "Seven nights on the Atlantic for windsurfing and kitesurfing. Rental options and weather for March 2027 still need to be confirmed; a full week gives us a good chance of several windy days.",
+      "activities": [
+        "Walk through Tarifa’s old town to the Puerta de Jerez and stop at a café.",
+        "Look out over the Strait of Gibraltar from Playa Chica when the wind makes it pleasant.",
+        "Consider a trip to the Roman ruins of Baelo Claudia near Bolonia; check opening times.",
+        "Take a short beach walk at Playa de Los Lances; stay in town if the wind is strong."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Tarifa"
+    },
+    "es": {
+      "name": "Tarifa",
+      "desc": "Siete noches en el Atlántico para hacer windsurf y kitesurf. Falta confirmar el alquiler de material y la previsión meteorológica para marzo de 2027; así tenemos varios días posibles de viento.",
+      "activities": [
+        "Pasear por el casco antiguo de Tarifa hasta la Puerta de Jerez y parar en un café.",
+        "Mirar el estrecho de Gibraltar desde la playa Chica cuando el viento lo haga agradable.",
+        "Valorar una excursión a las ruinas romanas de Baelo Claudia, cerca de Bolonia; consultar los horarios.",
+        "Dar un paseo corto por la playa de Los Lances; si sopla mucho viento, quedarse en el pueblo."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Tarifa"
+    }
   },
   {
     "n": 17,
@@ -400,9 +713,31 @@ const ROUTE = [
     "departure": "2027-04-03",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/C%C3%A1diz",
+    "wiki": "https://de.wikipedia.org/wiki/C%C3%A1diz",
     "coordinateSource": "https://en.wikipedia.org/wiki/C%C3%A1diz",
-    "desc": "Ostern am 28. März verbringen wir geplant in Spanien: sieben Nächte für Strand, Altstadt, Restaurants und Cafés. Unterkunft und genaues Quartier sind noch offen."
+    "desc": "Ostern am 28. März verbringen wir geplant in Spanien: sieben Nächte für Strand, Altstadt, Restaurants und Cafés. Unterkunft und genaues Quartier sind noch offen.",
+    "en": {
+      "name": "Cádiz / El Puerto de Santa María",
+      "desc": "We plan to spend Easter, 28 March, in Spain: seven nights for the beach, the old town, restaurants and cafés. Accommodation and the exact area are still open.",
+      "activities": [
+        "Walk through the Parque Genovés and along the sea in Cádiz.",
+        "Explore the old town of Cádiz around the cathedral; expect full streets around Easter.",
+        "Stroll along the Río Guadalete in El Puerto de Santa María and stop for tapas.",
+        "If the weather suits, spend a quiet afternoon at Playa de La Puntilla."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/C%C3%A1diz"
+    },
+    "es": {
+      "name": "Cádiz / El Puerto de Santa María",
+      "desc": "Pasaremos en España el Domingo de Pascua, 28 de marzo: siete noches de playa, casco antiguo, restaurantes y cafés. El alojamiento y la zona exacta aún están por decidir.",
+      "activities": [
+        "Pasear en Cádiz por el Parque Genovés y junto al mar.",
+        "Descubrir el casco antiguo de Cádiz alrededor de la catedral; en torno a la Pascua habrá mucha gente.",
+        "Pasear junto al río Guadalete en El Puerto de Santa María y parar a tomar unas tapas.",
+        "Si el tiempo acompaña, pasar una tarde tranquila en la playa de La Puntilla."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/C%C3%A1diz"
+    }
   },
   {
     "n": 18,
@@ -420,9 +755,31 @@ const ROUTE = [
     "departure": "2027-04-10",
     "country": "Portugal",
     "countryCode": "PT",
-    "wiki": "https://en.wikipedia.org/wiki/Tavira",
+    "wiki": "https://de.wikipedia.org/wiki/Tavira",
     "coordinateSource": "https://en.wikipedia.org/wiki/Tavira",
-    "desc": "Sieben Nächte in Portugal, bewusst erst nach Ostern. Meer, ruhige Tage, Kochen, Lesen und Spaziergänge."
+    "desc": "Sieben Nächte in Portugal, bewusst erst nach Ostern. Meer, ruhige Tage, Kochen, Lesen und Spaziergänge.",
+    "en": {
+      "name": "Tavira / eastern Algarve",
+      "desc": "Seven nights in Portugal, deliberately after Easter. The sea, quiet days, cooking, reading and walks.",
+      "activities": [
+        "Walk along the Gilão in Tavira and over the old bridge.",
+        "Consider a trip to Ilha de Tavira; check the ferry and the weather for the day.",
+        "Sit by the harbour in Santa Luzia and watch the boats of the Ria Formosa.",
+        "Stroll through Cacela Velha and look out over the lagoon from the village."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Tavira"
+    },
+    "es": {
+      "name": "Tavira / Algarve oriental",
+      "desc": "Siete noches en Portugal, a propósito después de Pascua. Mar, días tranquilos, cocina, lectura y paseos.",
+      "activities": [
+        "Pasear en Tavira junto al río Gilão y cruzar el puente antiguo.",
+        "Valorar una excursión a la isla de Tavira; consultar el ferri y el tiempo de ese día.",
+        "Sentarse en el puerto de Santa Luzia y mirar los barcos de la Ría Formosa.",
+        "Pasear por Cacela Velha y mirar la laguna desde el pueblo."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Tavira"
+    }
   },
   {
     "n": 19,
@@ -439,9 +796,29 @@ const ROUTE = [
     "departure": "2027-04-12",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/C%C3%B3rdoba,_Spain",
+    "wiki": "https://de.wikipedia.org/wiki/C%C3%B3rdoba_(Spanien)",
     "coordinateSource": "https://en.wikipedia.org/wiki/C%C3%B3rdoba,_Spain",
-    "desc": "Zwei Nächte am Wochenende. Im April ist es hier meist angenehm warm, noch vor der großen Sommerhitze."
+    "desc": "Zwei Nächte am Wochenende. Im April ist es hier meist angenehm warm, noch vor der großen Sommerhitze.",
+    "en": {
+      "name": "Córdoba",
+      "desc": "Two nights over the weekend. In April it is usually pleasantly warm here, well before the worst of the summer heat.",
+      "activities": [
+        "Visit the Mezquita-Catedral; on Sundays it closes to visitors around midday for Mass, so check the times in advance.",
+        "Cross the Roman bridge and look back at the old town from the other bank.",
+        "Wander through the Judería and take a break in a café."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/C%C3%B3rdoba,_Spain"
+    },
+    "es": {
+      "name": "Córdoba",
+      "desc": "Dos noches de fin de semana. En abril suele hacer una temperatura agradable, aún lejos del gran calor del verano.",
+      "activities": [
+        "Visitar la Mezquita-Catedral; los domingos cierra a los visitantes hacia el mediodía por la misa, conviene consultar los horarios.",
+        "Cruzar el puente romano y mirar el casco antiguo desde la otra orilla.",
+        "Pasear por la Judería y hacer una pausa en un café."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/C%C3%B3rdoba_(Espa%C3%B1a)"
+    }
   },
   {
     "n": 20,
@@ -458,9 +835,29 @@ const ROUTE = [
     "departure": "2027-04-13",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/M%C3%A9rida,_Spain",
+    "wiki": "https://de.wikipedia.org/wiki/M%C3%A9rida_(Spanien)",
     "coordinateSource": "https://en.wikipedia.org/wiki/M%C3%A9rida,_Spain",
-    "desc": "Eine Nacht zwischen römischen Bauwerken. Ankunft ist an einem Montag: Das Museum für römische Kunst hat dann zu und passt besser auf den Dienstagvormittag."
+    "desc": "Eine Nacht zwischen römischen Bauwerken. Ankunft ist an einem Montag: Das Museum für römische Kunst hat dann zu und passt besser auf den Dienstagvormittag.",
+    "en": {
+      "name": "Mérida",
+      "desc": "One night among Roman buildings. We arrive on a Monday, when the museum of Roman art is closed, so Tuesday morning suits it better.",
+      "activities": [
+        "Visit the Roman theatre and amphitheatre; check opening times in advance.",
+        "Walk across the long Roman bridge over the Guadiana.",
+        "Visit the Museo Nacional de Arte Romano on Tuesday morning."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/M%C3%A9rida,_Spain"
+    },
+    "es": {
+      "name": "Mérida",
+      "desc": "Una noche entre monumentos romanos. Llegamos un lunes, cuando cierra el museo de arte romano, así que encaja mejor el martes por la mañana.",
+      "activities": [
+        "Visitar el teatro y el anfiteatro romanos; consultar antes los horarios.",
+        "Cruzar a pie el largo puente romano sobre el Guadiana.",
+        "Visitar el Museo Nacional de Arte Romano el martes por la mañana."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/M%C3%A9rida_(Espa%C3%B1a)"
+    }
   },
   {
     "n": 21,
@@ -477,9 +874,29 @@ const ROUTE = [
     "departure": "2027-04-16",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/C%C3%A1ceres,_Spain",
+    "wiki": "https://de.wikipedia.org/wiki/C%C3%A1ceres_(Spanien)",
     "coordinateSource": "https://en.wikipedia.org/wiki/C%C3%A1ceres,_Spain",
-    "desc": "Drei Nächte an der mittelalterlichen Altstadt, mit Zeit zum Ausruhen vor den längeren Fahrten nach Norden."
+    "desc": "Drei Nächte an der mittelalterlichen Altstadt, mit Zeit zum Ausruhen vor den längeren Fahrten nach Norden.",
+    "en": {
+      "name": "Cáceres",
+      "desc": "Three nights by the medieval old town, with time to rest before the longer drives north.",
+      "activities": [
+        "Walk from the Plaza Mayor through the Arco de la Estrella into the walled old town.",
+        "Walk through the lit-up lanes once more in the evening.",
+        "Consider a half-day trip to Trujillo with its castle and large Plaza Mayor."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/C%C3%A1ceres,_Spain"
+    },
+    "es": {
+      "name": "Cáceres",
+      "desc": "Tres noches junto a la ciudad medieval, con tiempo para descansar antes de los trayectos más largos hacia el norte.",
+      "activities": [
+        "Entrar en la ciudad amurallada desde la Plaza Mayor por el Arco de la Estrella.",
+        "Volver a pasear al anochecer por las calles iluminadas.",
+        "Valorar una excursión de medio día a Trujillo, con su castillo y su gran Plaza Mayor."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/C%C3%A1ceres"
+    }
   },
   {
     "n": 22,
@@ -495,9 +912,27 @@ const ROUTE = [
     "departure": "2027-04-17",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Toledo,_Spain",
+    "wiki": "https://de.wikipedia.org/wiki/Toledo",
     "coordinateSource": "https://en.wikipedia.org/wiki/Toledo,_Spain",
-    "desc": "Eine Nacht, um die lange Strecke von Cáceres nach Andorra aufzuteilen."
+    "desc": "Eine Nacht, um die lange Strecke von Cáceres nach Andorra aufzuteilen.",
+    "en": {
+      "name": "Toledo",
+      "desc": "One night to split the long drive from Cáceres to Andorra.",
+      "activities": [
+        "Look at the old town above the Tagus from the Mirador del Valle.",
+        "Wander through the old town around the cathedral; expect steep lanes."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Toledo,_Spain"
+    },
+    "es": {
+      "name": "Toledo",
+      "desc": "Una noche para dividir el largo trayecto de Cáceres a Andorra.",
+      "activities": [
+        "Contemplar el casco antiguo sobre el Tajo desde el Mirador del Valle.",
+        "Pasear por el casco antiguo alrededor de la catedral; hay calles empinadas."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Toledo"
+    }
   },
   {
     "n": 23,
@@ -513,9 +948,27 @@ const ROUTE = [
     "departure": "2027-04-18",
     "country": "Spanien",
     "countryCode": "ES",
-    "wiki": "https://en.wikipedia.org/wiki/Zaragoza",
+    "wiki": "https://de.wikipedia.org/wiki/Saragossa",
     "coordinateSource": "https://en.wikipedia.org/wiki/Zaragoza",
-    "desc": "Eine Nacht am Ebro, bevor es in die Pyrenäen geht."
+    "desc": "Eine Nacht am Ebro, bevor es in die Pyrenäen geht.",
+    "en": {
+      "name": "Zaragoza",
+      "desc": "One night by the Ebro before we head into the Pyrenees.",
+      "activities": [
+        "Take a turn around the wide Plaza del Pilar in front of the basilica.",
+        "Stretch your legs along the Ebro and look up at the towers of the basilica."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Zaragoza"
+    },
+    "es": {
+      "name": "Zaragoza",
+      "desc": "Una noche junto al Ebro antes de entrar en los Pirineos.",
+      "activities": [
+        "Dar una vuelta por la amplia Plaza del Pilar, frente a la basílica.",
+        "Estirar las piernas en la orilla del Ebro y mirar las torres de la basílica."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Zaragoza"
+    }
   },
   {
     "n": 24,
@@ -532,9 +985,29 @@ const ROUTE = [
     "departure": "2027-04-21",
     "country": "Andorra",
     "countryCode": "AD",
-    "wiki": "https://en.wikipedia.org/wiki/Andorra_la_Vella",
+    "wiki": "https://de.wikipedia.org/wiki/Andorra_la_Vella",
     "coordinateSource": "https://en.wikipedia.org/wiki/Andorra_la_Vella",
-    "desc": "Drei Nächte in den Pyrenäen, bewusst erst in der zweiten Aprilhälfte. Auf den Pässen kann noch Schnee liegen; die bis 15. Mai vorgeschriebene Winterausrüstung fürs Auto haben wir dabei. EU-Roaming gilt hier nicht: Handytarif vorab prüfen."
+    "desc": "Drei Nächte in den Pyrenäen, bewusst erst in der zweiten Aprilhälfte. Auf den Pässen kann noch Schnee liegen; die bis 15. Mai vorgeschriebene Winterausrüstung fürs Auto haben wir dabei. EU-Roaming gilt hier nicht: Handytarif vorab prüfen.",
+    "en": {
+      "name": "Andorra la Vella",
+      "desc": "Three nights in the Pyrenees, deliberately in the second half of April. There may still be snow on the passes; we have the winter equipment for the car that is required until 15 May. EU roaming does not apply here: check the phone plan in advance.",
+      "activities": [
+        "Walk through the old quarter Barri Antic to the Casa de la Vall.",
+        "If the paths are free of snow, take an easy valley walk, for example in the Vall del Madriu.",
+        "Consider a trip to Ordino with its stone houses."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Andorra_la_Vella"
+    },
+    "es": {
+      "name": "Andorra la Vella",
+      "desc": "Tres noches en los Pirineos, a propósito en la segunda mitad de abril. Todavía puede haber nieve en los puertos; llevamos el equipamiento de invierno para el coche, obligatorio hasta el 15 de mayo. Aquí no se aplica el roaming de la UE: consultar antes la tarifa del móvil.",
+      "activities": [
+        "Pasear por el casco antiguo, el Barri Antic, hasta la Casa de la Vall.",
+        "Si los caminos están sin nieve, hacer una caminata fácil por un valle, por ejemplo por el valle del Madriu.",
+        "Valorar una excursión a Ordino, con sus casas de piedra."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Andorra_la_Vieja"
+    }
   },
   {
     "n": 25,
@@ -550,9 +1023,27 @@ const ROUTE = [
     "departure": "2027-04-23",
     "country": "Frankreich",
     "countryCode": "FR",
-    "wiki": "https://en.wikipedia.org/wiki/Montpellier",
+    "wiki": "https://de.wikipedia.org/wiki/Montpellier",
     "coordinateSource": "https://en.wikipedia.org/wiki/Montpellier",
-    "desc": "Zwei Nächte nahe am Mittelmeer, um nach den Bergen auszuruhen."
+    "desc": "Zwei Nächte nahe am Mittelmeer, um nach den Bergen auszuruhen.",
+    "en": {
+      "name": "Montpellier",
+      "desc": "Two nights close to the Mediterranean to rest after the mountains.",
+      "activities": [
+        "Visit the Jardin des Plantes in Montpellier for a quiet break; check opening times.",
+        "Walk through the Antigone district to the river Lez and keep the day relaxed."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Montpellier"
+    },
+    "es": {
+      "name": "Montpellier",
+      "desc": "Dos noches cerca del Mediterráneo para descansar después de la montaña.",
+      "activities": [
+        "Visitar el Jardin des Plantes de Montpellier para una pausa tranquila; consultar los horarios.",
+        "Pasear por el barrio de Antigone hasta el río Lez y tomarse el día con calma."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Montpellier"
+    }
   },
   {
     "n": 26,
@@ -568,9 +1059,27 @@ const ROUTE = [
     "departure": "2027-04-24",
     "country": "Frankreich",
     "countryCode": "FR",
-    "wiki": "https://en.wikipedia.org/wiki/Lyon",
+    "wiki": "https://de.wikipedia.org/wiki/Lyon",
     "coordinateSource": "https://en.wikipedia.org/wiki/Lyon",
-    "desc": "Eine Nacht in Lyon auf dem Heimweg."
+    "desc": "Eine Nacht in Lyon auf dem Heimweg.",
+    "en": {
+      "name": "Lyon",
+      "desc": "One night in Lyon on the way home.",
+      "activities": [
+        "Take a short walk around the lake in the Parc de la Tête d’Or.",
+        "Stretch your legs along the Rhône before driving on to Switzerland the next day."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Lyon"
+    },
+    "es": {
+      "name": "Lyon",
+      "desc": "Una noche en Lyon en el camino de vuelta.",
+      "activities": [
+        "Dar una vuelta corta alrededor del lago del Parc de la Tête d’Or.",
+        "Estirar las piernas a orillas del Ródano antes de seguir al día siguiente hacia Suiza."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Lyon"
+    }
   },
   {
     "n": 27,
@@ -586,9 +1095,27 @@ const ROUTE = [
     "departure": "2027-04-25",
     "country": "Schweiz",
     "countryCode": "CH",
-    "wiki": "https://en.wikipedia.org/wiki/Bern",
+    "wiki": "https://de.wikipedia.org/wiki/Bern",
     "coordinateSource": "https://en.wikipedia.org/wiki/Bern",
-    "desc": "Letzte Nacht in der Schweiz vor der Rückfahrt nach München."
+    "desc": "Letzte Nacht in der Schweiz vor der Rückfahrt nach München.",
+    "en": {
+      "name": "Bern",
+      "desc": "Last night in Switzerland before the drive back to Munich.",
+      "activities": [
+        "Look out over Bern’s old town from the Rosengarten; allow for the climb when planning the day.",
+        "Take a last short walk around the Bundesplatz and the Bundesterrasse."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Bern"
+    },
+    "es": {
+      "name": "Berna",
+      "desc": "Última noche en Suiza antes de volver a Múnich.",
+      "activities": [
+        "Mirar el casco antiguo de Berna desde el Rosengarten; tener en cuenta la subida al planear el día.",
+        "Dar un último paseo corto por la Bundesplatz y la Bundesterrasse."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/Berna"
+    }
   },
   {
     "n": 28,
@@ -604,26 +1131,74 @@ const ROUTE = [
     "departure": "2027-04-25",
     "country": "Deutschland",
     "countryCode": "DE",
-    "wiki": "https://en.wikipedia.org/wiki/Munich",
+    "wiki": "https://de.wikipedia.org/wiki/M%C3%BCnchen",
     "coordinateSource": "https://en.wikipedia.org/wiki/Munich",
-    "desc": "Geplante Rückkehr nach München am 25. April; bis zum genannten Elternzeitende am 27. April bleiben zwei Puffertage."
+    "desc": "Geplante Rückkehr nach München am 25. April; bis zum genannten Elternzeitende am 27. April bleiben zwei Puffertage.",
+    "en": {
+      "name": "Munich",
+      "desc": "Planned return to Munich on 25 April; that leaves two spare days before parental leave ends on 27 April.",
+      "activities": [
+        "After arriving, plan no more than a short walk along the Isar.",
+        "Celebrate being back with a relaxed Bavarian snack supper at home and keep the spare days free."
+      ],
+      "wiki": "https://en.wikipedia.org/wiki/Munich"
+    },
+    "es": {
+      "name": "Múnich",
+      "desc": "Regreso previsto a Múnich el 25 de abril; quedan dos días de margen hasta el final del permiso parental, el 27 de abril.",
+      "activities": [
+        "Después de llegar, no planear más que un paseo corto junto al Isar.",
+        "Celebrar la vuelta en casa con una cena fría al estilo bávaro y dejar libres los días de margen."
+      ],
+      "wiki": "https://es.wikipedia.org/wiki/M%C3%BAnich"
+    }
   }
 ];
 
 const STOPS = ROUTE;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nightsAt = stop => (Date.parse(stop.departure) - Date.parse(stop.arrival)) / 86400000;
-const dayFormat = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const formatDate = value => dayFormat.format(new Date(value + 'T00:00:00Z'));
+
+// Words the script writes itself; everything else is translated in the markup.
+const TEXTS = {
+  de: {
+    title: 'Elternzeit-Roadtrip 2027 · München, Spanien & Algarve',
+    start: 'Start', end: 'Rückkehr', visit: 'Tagesstopp',
+    nights: count => `${count} ${count === 1 ? 'Nacht' : 'Nächte'}`,
+    position: (number, total, country) => `Station ${number} von ${total} · ${country}`,
+    choose: 'Etappe auswählen',
+    group: count => `${count} Etappen – klicken, um auszuwählen`,
+    marker: (number, name) => `Etappe ${number}: ${name}`,
+  },
+  en: {
+    title: 'Parental-leave road trip 2027 · Munich, Spain & Algarve',
+    start: 'Departure', end: 'Return', visit: 'Day stop',
+    nights: count => `${count} ${count === 1 ? 'night' : 'nights'}`,
+    position: (number, total, country) => `Stop ${number} of ${total} · ${country}`,
+    choose: 'Choose a stop',
+    group: count => `${count} stops – click to choose`,
+    marker: (number, name) => `Stop ${number}: ${name}`,
+  },
+  es: {
+    title: 'Viaje del permiso parental 2027 · Múnich, España y Algarve',
+    start: 'Salida', end: 'Regreso', visit: 'Parada de día',
+    nights: count => `${count} ${count === 1 ? 'noche' : 'noches'}`,
+    position: (number, total, country) => `Parada ${number} de ${total} · ${country}`,
+    choose: 'Elegir parada',
+    group: count => `${count} paradas: clic para elegir`,
+    marker: (number, name) => `Parada ${number}: ${name}`,
+  },
+};
+const texts = () => TEXTS[siteLanguage.current];
+const countryName = stop => new Intl.DisplayNames(siteLanguage.locale, { type: 'region' }).of(stop.countryCode);
+const dayFormat = () => new Intl.DateTimeFormat(siteLanguage.locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const formatDate = value => dayFormat().format(new Date(value + 'T00:00:00Z'));
 
 // "12.–26. Feb. · 14 Nächte" for a stay, one day for the departure, a day stop and the return.
 function stayLabel(stop) {
-  if (stop.type === 'start') return `${formatDate(stop.arrival)} · Start`;
-  if (stop.type === 'end') return `${formatDate(stop.arrival)} · Rückkehr`;
-  if (stop.type === 'visit') return `${formatDate(stop.arrival)} · Tagesstopp`;
-  const nights = nightsAt(stop);
-  const days = dayFormat.formatRange(Date.parse(stop.arrival), Date.parse(stop.departure));
-  return `${days} · ${nights} ${nights === 1 ? 'Nacht' : 'Nächte'}`;
+  if (stop.type === 'start' || stop.type === 'end' || stop.type === 'visit') return `${formatDate(stop.arrival)} · ${texts()[stop.type]}`;
+  const days = dayFormat().formatRange(Date.parse(stop.arrival), Date.parse(stop.departure));
+  return `${days} · ${texts().nights(nightsAt(stop))}`;
 }
 
 document.getElementById('stop-count').textContent = STOPS.length;
@@ -631,17 +1206,22 @@ document.getElementById('country-count').textContent = new Set(STOPS.map(stop =>
 document.getElementById('night-counter').textContent = STOPS.reduce((sum, stop) => sum + nightsAt(stop), 0);
 
 const itinerary = document.getElementById('itinerary');
-STOPS.forEach((stop, idx) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = `type-${stop.type}`;
-  button.innerHTML = '<span class="it-n"></span><span class="it-t"><strong></strong><span></span></span>';
-  button.querySelector('.it-n').textContent = stop.n;
-  button.querySelector('strong').textContent = stop.name;
-  button.querySelector('.it-t span').textContent = stayLabel(stop);
-  button.addEventListener('click', () => openPanel(idx));
-  itinerary.append(button);
-});
+function renderItinerary() {
+  document.title = texts().title;
+  itinerary.replaceChildren(...STOPS.map(siteLanguage.localize).map((stop, idx) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `type-${stop.type}`;
+    button.innerHTML = '<span class="it-n"></span><span class="it-t"><strong></strong><span></span></span>';
+    button.querySelector('.it-n').textContent = stop.n;
+    button.querySelector('strong').textContent = stop.name;
+    button.querySelector('.it-t span').textContent = stayLabel(stop);
+    button.addEventListener('click', () => openPanel(idx));
+    return button;
+  }));
+}
+renderItinerary();
+siteLanguage.onChange(renderItinerary);
 
 // ── Map init ──────────────────────────────────────────────────
 const map = L.map('map', { center: [43, 2], zoom: 5, zoomControl: false, zoomSnap: 0.25 });
@@ -654,7 +1234,8 @@ const tileLayer = L.tileLayer(tileUrl(document.documentElement.dataset.theme), {
   maxZoom: 20,
 }).addTo(map);
 
-L.control.zoom({ position: 'bottomright', zoomInTitle: 'Vergrößern', zoomOutTitle: 'Verkleinern' }).addTo(map);
+L.control.zoom({ position: 'bottomright' }).addTo(map);
+siteLanguage.labelZoomButtons();
 
 // ── State ─────────────────────────────────────────────────────
 const markerObjs = [];
@@ -726,9 +1307,9 @@ function stopPicker(group) {
   const picker = document.createElement('div');
   picker.className = 'route-stop-picker';
   const title = document.createElement('strong');
-  title.textContent = 'Etappe auswählen';
+  title.textContent = texts().choose;
   picker.append(title);
-  for (const stop of group) {
+  for (const stop of group.map(siteLanguage.localize)) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = `${stop.n}. ${stop.name} · ${formatDate(stop.arrival)}`;
@@ -763,7 +1344,7 @@ function refreshMarkers() {
     const lng = group.reduce((sum, stop) => sum + stop.lng, 0) / group.length;
     const marker = L.marker([lat, lng], {
       icon: buildIcon(group),
-      title: group.length > 1 ? `${group.length} Etappen – klicken, um auszuwählen` : `Etappe ${group[0].n}: ${group[0].name}`,
+      title: group.length > 1 ? texts().group(group.length) : texts().marker(group[0].n, siteLanguage.localize(group[0]).name),
       zIndexOffset: group.length > 1 ? 2000 : group[0].n,
     }).addTo(map);
     if (group.length === 1) {
@@ -816,11 +1397,9 @@ function showView(name) {
   if (name === 'stop') detail.focus({ preventScroll: true });
 }
 
-function openPanel(idx) {
-  activePanelIdx = idx;
-  const stop = STOPS[idx];
-
-  document.getElementById('p-num').textContent = `Station ${stop.n} von ${STOPS.length} · ${stop.country}`;
+function fillPanel(idx) {
+  const stop = siteLanguage.localize(STOPS[idx]);
+  document.getElementById('p-num').textContent = texts().position(stop.n, STOPS.length, countryName(stop));
   document.getElementById('p-name').textContent = stop.name;
   document.getElementById('p-stay').textContent = stayLabel(stop);
   document.getElementById('p-desc').textContent = stop.desc;
@@ -832,9 +1411,13 @@ function openPanel(idx) {
   document.getElementById('p-wiki').href = stop.wiki;
   document.getElementById('btn-prev').toggleAttribute('disabled', idx === 0);
   document.getElementById('btn-next').toggleAttribute('disabled', idx === STOPS.length - 1);
+}
 
+function openPanel(idx) {
+  activePanelIdx = idx;
+  fillPanel(idx);
   showView('stop');
-  focusStop(stop);
+  focusStop(STOPS[idx]);
   highlightActiveMarker();
 }
 
@@ -857,6 +1440,12 @@ document.getElementById('btn-prev').addEventListener('click', () => {
 });
 document.getElementById('btn-next').addEventListener('click', () => {
   if (activePanelIdx < STOPS.length - 1) openPanel(activePanelIdx + 1);
+});
+
+// ── Language ──────────────────────────────────────────────────
+siteLanguage.onChange(() => {
+  refreshMarkers();
+  if (activePanelIdx >= 0) fillPanel(activePanelIdx);
 });
 
 // ── Start ─────────────────────────────────────────────────────

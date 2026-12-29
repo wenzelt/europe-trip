@@ -7,6 +7,8 @@ Die Seite besteht aus zwei Teilen:
 - **Journal** (`index.html`): die Startseite mit allen Blogeinträgen und der Karte besuchter Orte.
 - **Reiseplan** (`plan.html`): die Karte des geplanten Roadtrips 2027. Sie ist über den Link „Route plan“ in der Leiste oben im Journal erreichbar; der Button „← Journal“ führt zurück.
 
+Beide Seiten gibt es auf **Deutsch, Englisch und Spanisch**. Das Sprachmenü oben rechts schaltet um; die Auswahl wird im Browser gespeichert. Beim ersten Besuch entscheidet die Browsersprache.
+
 ## Inhalte pflegen
 
 Alle sichtbaren Blogeinträge stehen in [`data/entries.json`](data/entries.json). Jeder Eintrag enthält:
@@ -16,6 +18,7 @@ Alle sichtbaren Blogeinträge stehen in [`data/entries.json`](data/entries.json)
 - `status`: `idee`, `geplant`, `unterwegs` oder `besucht`
 - `published`: Entwürfe mit `false` bleiben unsichtbar
 - Text, Highlights, Tags sowie optionale Bilder und Links
+- `en` und `es`: die vollständige englische und spanische Fassung von Titel, Ort, Zusammenfassung, Text, Highlights und Tags. Fehlt eine davon, schlägt die Inhaltsprüfung fehl. Links brauchen dazu `label`, `label_en` und `label_es`.
 
 Das vollständige Format ist in [`data/entries.schema.json`](data/entries.schema.json) beschrieben. Hinweise für künftige ChatGPT-/Codex-Bearbeitungen stehen in [`AGENTS.md`](AGENTS.md).
 
@@ -25,7 +28,7 @@ Das Repo in ChatGPT verbinden und zum Beispiel schreiben:
 
 > Ergänze einen veröffentlichten Blogeintrag für Bologna am 12. Februar. Wir haben die Altstadt besucht und in der Nähe des Mercato delle Erbe gewohnt. Verwende ein Bild aus `assets/posts/bologna/`.
 
-ChatGPT soll anschließend `data/entries.json` ergänzen, verlässliche Koordinaten verwenden und die Inhaltsprüfung ausführen. Da Repo und Webseite öffentlich sind, gehören exakte Unterkunftsadressen, Buchungsnummern und Zugangscodes niemals in die Daten.
+ChatGPT soll anschließend `data/entries.json` auf Deutsch, Englisch und Spanisch ergänzen (es genügt, den Tag einmal in einer beliebigen Sprache zu beschreiben), verlässliche Koordinaten verwenden und die Inhaltsprüfung ausführen. Da Repo und Webseite öffentlich sind, gehören exakte Unterkunftsadressen, Buchungsnummern und Zugangscodes niemals in die Daten.
 
 ## Reiseplan 2027
 
@@ -89,7 +92,7 @@ Neue, öffentlich verifizierbare Stadtreferenzpunkte:
 
 Andere Gemeindereferenzkoordinaten stammen unverändert aus der vorherigen Version. **Keine privaten Unterkunftskoordinaten**. Die Karte zeigt bei Alternativen (z. B. „Cádiz / El Puerto de Santa María“) ausdrücklich nur die zuerst genannte Referenzstadt. Kitesurfverleih und Winterinfrastruktur sind vor Ort zu prüfen. Die Euro-5-Zufahrtsberechtigung des Hyundai in städtischen Umweltzonen sowie Werkstattkontrolle vor Fahrtantritt bleiben offen.
 
-Die Routendaten stehen direkt in [`plan.html`](plan.html) (`const ROUTE`).
+Die Routendaten stehen direkt in [`plan.html`](plan.html) (`const ROUTE`), die englischen und spanischen Texte jeder Station in den Blöcken `en` und `es`.
 
 ## Lokal ansehen
 
@@ -104,6 +107,7 @@ node scripts/validate-content.mjs
 node scripts/validate-plan.mjs
 node --test scripts/seo.test.mjs
 node --test scripts/journal.test.mjs
+node --test scripts/language.test.mjs
 ```
 
 Die SEO-Checkliste, RED/GREEN-Nachweise und offenen Punkte stehen in [`docs/seo.tdd.md`](docs/seo.tdd.md).

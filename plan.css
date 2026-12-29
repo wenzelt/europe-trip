@@ -32,6 +32,13 @@ a { color: inherit; }
   border: 0; border-radius: var(--radius); background: transparent;
   transition: background-color .18s var(--ease), transform .18s var(--ease);
 }
+/* The menu is a real select laid over the globe and the language code. */
+.language-picker {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: var(--tap); height: var(--tap); padding: 0 8px; border-radius: var(--radius); font-weight: 500;
+}
+.language-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem; }
+.language-picker:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 .icon-sun, [data-theme="dark"] .icon-moon { display: none; }
 [data-theme="dark"] .icon-sun { display: block; }
 .back-link, .text-button {
@@ -41,6 +48,7 @@ a { color: inherit; }
 
 /* ── Bar, map, panel ── */
 #bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--margin) - 11px) 0 var(--margin); }
+.bar-actions { display: flex; align-items: center; }
 #map { grid-area: map; min-width: 0; isolation: isolate; }
 #panel { grid-area: panel; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px var(--margin) calc(28px + env(safe-area-inset-bottom)); }
 
@@ -106,7 +114,7 @@ a { color: inherit; }
 
 @media (hover: hover) {
   .button:hover:not(:disabled) { background: var(--accent-hover); }
-  .icon-button:hover { background: var(--surface); }
+  .icon-button:hover, .language-picker:hover { background: var(--surface); }
   .back-link:hover, .text-button:hover, #itinerary button:hover strong, .route-stop-picker button:hover { text-decoration: underline; }
 }
 @media (prefers-reduced-motion: reduce) {
