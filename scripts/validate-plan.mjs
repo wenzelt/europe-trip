@@ -9,8 +9,8 @@ assert.match(html, /<a class="back-link" href="\.\/"/, 'The route plan must link
 const match = html.match(/const ROUTE = (\[[\s\S]*?\]);/);
 assert.ok(match, 'The planner must contain its route data.');
 const route = JSON.parse(match[1]);
-const types = new Set(['start', 'drive', 'stay', 'end']);
-const countries = new Set(['DE', 'CH', 'FR', 'ES', 'PT']);
+const types = new Set(['start', 'drive', 'stay', 'visit', 'end']);
+const countries = new Set(['DE', 'CH', 'FR', 'ES', 'PT', 'AD']);
 const dateValue = value => {
   assert.match(value, /^\d{4}-\d{2}-\d{2}$/);
   const date = new Date(value + 'T00:00:00Z');
@@ -39,11 +39,16 @@ for (const [idx, stop] of route.entries()) {
   assert.ok(departure >= arrival, `Negative stay at ${stop.name}`);
   if (idx > 0) assert.equal(stop.arrival, route[idx - 1].departure, `Gap or overlap before ${stop.name}`);
   if (stop.type === 'drive' || stop.type === 'stay') assert.ok(departure > arrival);
+  if (stop.type === 'visit') assert.equal(departure, arrival, `${stop.name} is a day stop without a night`);
   nights += (departure - arrival) / 86400000;
 }
 assert.equal(nights, 76, 'The plan must account for all overnight stays.');
-assert.equal(new Set(route.map(stop => stop.countryCode)).size, 5);
-assert.deepEqual(route.filter(stop => stop.type === 'stay').map(stop => (dateValue(stop.departure) - dateValue(stop.arrival)) / 86400000), [14, 11, 7, 7, 8]);
+assert.equal(new Set(route.map(stop => stop.countryCode)).size, 6);
+assert.deepEqual(route.filter(stop => stop.type === 'stay').map(stop => (dateValue(stop.departure) - dateValue(stop.arrival)) / 86400000), [11, 8, 7, 7, 7]);
+// Places the family saved for this trip: each one needs its own station.
+for (const place of ['Andorra la Vella', 'Cáceres', 'Tarifa', 'Valencia', 'Córdoba', 'Mérida', 'Sevilla', 'Grazalema', 'Alhambra', 'Guadix', 'Arcos de la Frontera']) {
+  assert.ok(route.some(stop => stop.name.includes(place)), `Saved place missing from the route: ${place}`);
+}
 const tar = route.find(stop => stop.name === 'Tarifa');
 assert.equal(tar?.arrival, '2027-03-20');
 assert.equal(tar?.departure, '2027-03-27');
