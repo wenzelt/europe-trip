@@ -32,7 +32,7 @@ jobs:
         run: node --test scripts/seo.test.mjs
       - name: Test journal page
         run: node --test scripts/journal.test.mjs
-      - name: Test German and English versions
+      - name: Test German, English and Spanish versions
         run: node --test scripts/language.test.mjs
       - name: Test route plan page
         run: node --test scripts/plan-layout.test.mjs scripts/activities.test.mjs

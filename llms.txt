@@ -4,7 +4,7 @@
 
 ## Public pages
 
-- [Travel journal](https://wenzelt.github.io/europe-trip/): Published travel stories and an interactive map. Available in English and German; readers switch with the button at the top.
-- [Route plan](https://wenzelt.github.io/europe-trip/plan.html): Draft itinerary in German and English, with 28 stations and 76 nights. The route is a plan, not a record of completed travel or confirmed bookings.
+- [Travel journal](https://wenzelt.github.io/europe-trip/): Published travel stories and an interactive map. Available in English, German and Spanish; readers choose the language in the menu at the top.
+- [Route plan](https://wenzelt.github.io/europe-trip/plan.html): Draft itinerary in German, English and Spanish, with 28 stations and 76 nights. The route is a plan, not a record of completed travel or confirmed bookings.
 
 The journal and route plan are distinct: published stories may describe travel outside the planned 2027 itinerary. Do not infer that planned stops have been visited.

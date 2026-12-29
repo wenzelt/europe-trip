@@ -1,13 +1,15 @@
 // The language of the site, shared by index.html and plan.html. Load it in <head>.
-// Each page is written in the language of its <html lang>. The other one stands next to it:
-//   <h2 data-de="Karte">Map</h2>   <input placeholder="Search" data-de-placeholder="Suchen">
-// Posts and route stops hold German text and an "en" block with the same fields in English.
+// Each page is written in the language of its <html lang>. The other two stand next to it:
+//   <h2 data-de="Karte" data-es="Mapa">Map</h2>
+//   <input placeholder="Search" data-de-placeholder="Suchen" data-es-placeholder="Buscar">
+// Posts and route stops hold German text and the same fields in an "en" and an "es" block.
 const siteLanguage = (() => {
   const STORAGE_KEY = 'journal-language';
-  const ATTRIBUTES = ['alt', 'aria-label', 'placeholder'];
-  const NAMES = { de: 'Deutsch', en: 'English' };
-  const ZOOM_LABELS = { de: ['Vergrößern', 'Verkleinern'], en: ['Zoom in', 'Zoom out'] };
-  const opposite = language => (language === 'de' ? 'en' : 'de');
+  const LOCALES = { de: 'de-DE', en: 'en-GB', es: 'es-ES' };
+  const FALLBACK = 'en';
+  const ATTRIBUTES = ['alt', 'aria-label', 'placeholder', 'content'];
+  const ZOOM_LABELS = { de: ['Vergrößern', 'Verkleinern'], en: ['Zoom in', 'Zoom out'], es: ['Acercar', 'Alejar'] };
+  const isLanguage = value => Object.hasOwn(LOCALES, value);
   const root = document.documentElement;
   const source = root.lang;
   const listeners = [];
@@ -15,20 +17,25 @@ const siteLanguage = (() => {
   function savedLanguage() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved === 'de' || saved === 'en' ? saved : null;
+      return isLanguage(saved) ? saved : null;
     } catch {
       return null; // Storage can be blocked; the browser language decides then.
     }
   }
 
-  let current = savedLanguage() ?? (navigator.language?.toLowerCase().startsWith('de') ? 'de' : 'en');
+  function browserLanguage() {
+    const language = navigator.language?.slice(0, 2).toLowerCase();
+    return isLanguage(language) ? language : FALLBACK;
+  }
+
+  let current = savedLanguage() ?? browserLanguage();
   root.lang = current;
 
   // Before the first change the original is kept in data-<source>, so it can come back.
   function translate(element, suffix, readValue, writeValue) {
     const original = `data-${source}${suffix}`;
     if (!element.hasAttribute(original)) element.setAttribute(original, readValue());
-    writeValue(element.getAttribute(`data-${current}${suffix}`));
+    writeValue(element.getAttribute(`data-${current}${suffix}`) ?? element.getAttribute(original));
   }
 
   function labelZoomButtons() {
@@ -39,20 +46,16 @@ const siteLanguage = (() => {
     });
   }
 
-  // The button names the language it switches to, in that language.
-  function labelToggle() {
-    const button = document.getElementById('language-toggle');
-    if (!button) return;
-    const target = opposite(current);
-    button.lang = target;
-    button.setAttribute('aria-label', NAMES[target]);
-    button.querySelector('.name-long').textContent = NAMES[target];
-    button.querySelector('.name-short').textContent = target.toUpperCase();
+  function showChoice() {
+    const select = document.getElementById('language-select');
+    if (!select) return;
+    select.value = current;
+    document.getElementById('language-code').textContent = current.toUpperCase();
   }
 
   function translatePage() {
     root.lang = current;
-    const marker = `data-${opposite(source)}`;
+    const marker = `data-${Object.keys(LOCALES).find(language => language !== source)}`;
     for (const element of document.querySelectorAll(`[${marker}]`)) {
       translate(element, '', () => element.textContent, text => { element.textContent = text; });
     }
@@ -62,7 +65,7 @@ const siteLanguage = (() => {
       }
     }
     labelZoomButtons();
-    labelToggle();
+    showChoice();
   }
 
   function show(language) {
@@ -77,14 +80,15 @@ const siteLanguage = (() => {
   }
 
   function localize(item) {
-    if (current !== 'en' || !item.en) return item;
-    const english = { ...item, ...item.en };
-    return item.location ? { ...english, location: { ...item.location, ...item.en.location } } : english;
+    const translation = item[current];
+    if (!translation) return item;
+    const localized = { ...item, ...translation };
+    return item.location ? { ...localized, location: { ...item.location, ...translation.location } } : localized;
   }
 
   function start() {
     translatePage();
-    document.getElementById('language-toggle').addEventListener('click', () => set(opposite(current)));
+    document.getElementById('language-select').addEventListener('change', event => set(event.target.value));
   }
 
   // Going back can restore a page as it was before the language was switched on the other page.
@@ -95,7 +99,8 @@ const siteLanguage = (() => {
 
   return {
     get current() { return current; },
-    get locale() { return current === 'de' ? 'de-DE' : 'en-GB'; },
+    get locale() { return LOCALES[current]; },
+    translations: Object.keys(LOCALES).filter(language => language !== 'de'), // Posts and stops have German outside these blocks.
     set, start, localize, labelZoomButtons,
     onChange(listener) { listeners.push(listener); },
   };

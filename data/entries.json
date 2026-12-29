@@ -13,6 +13,10 @@
     "en": {
       "title": "Our Parental Leave in Europe",
       "subtitle": "8 February to 25 April 2027 – travelling by car, staying in Airbnbs, and making time for the places in between."
+    },
+    "es": {
+      "title": "Nuestro permiso parental en Europa",
+      "subtitle": "Del 8 de febrero al 25 de abril de 2027: viajamos en coche, dormimos en Airbnbs y dejamos tiempo para los lugares del camino."
     }
   },
   "entries": [
@@ -72,6 +76,30 @@
           "Nuremberg",
           "Train travel",
           "Family"
+        ]
+      },
+      "es": {
+        "title": "Comienza nuestra aventura rumbo a Fuerteventura",
+        "location": {
+          "name": "Núremberg",
+          "region": "Baviera",
+          "country": "Alemania"
+        },
+        "summary": "Vamos en tren a Núremberg con Emilia y Laura y empezamos nuestro viaje a Fuerteventura.",
+        "body": [
+          "Hoy vamos en tren a Núremberg. Voy con Emilia y Laura: empieza nuestro viaje a Fuerteventura.",
+          "Todavía estamos en el tren, pero la aventura ya ha comenzado. Guardamos este primer momento en una foto."
+        ],
+        "highlights": [
+          "Viaje en tren a Núremberg",
+          "En compañía de Emilia y Laura",
+          "Comienzo de nuestro viaje a Fuerteventura"
+        ],
+        "tags": [
+          "Fuerteventura",
+          "Núremberg",
+          "Viaje en tren",
+          "Familia"
         ]
       }
     }

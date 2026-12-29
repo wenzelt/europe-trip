@@ -21,9 +21,17 @@ test('live status speaks German too', () => {
   assert.equal(tripStatus(words.de, day(2027, 4, 25)), 'Wieder zu Hause');
 });
 
-test('both languages offer the same words', () => {
-  assert.deepEqual(Object.keys(words.de), Object.keys(words.en));
-  assert.deepEqual(Object.keys(words.de.statuses), Object.keys(words.en.statuses));
+test('live status speaks Spanish too', () => {
+  assert.equal(tripStatus(words.es, day(2027, 2, 1)), 'Salida en 7 días');
+  assert.equal(tripStatus(words.es, day(2027, 2, 7)), 'Salida en 1 día');
+  assert.equal(tripStatus(words.es, day(2027, 2, 8)), 'Día 1 de 76');
+});
+
+test('all languages offer the same words', () => {
+  for (const language of ['de', 'es']) {
+    assert.deepEqual(Object.keys(words[language]), Object.keys(words.en));
+    assert.deepEqual(Object.keys(words[language].statuses), Object.keys(words.en.statuses));
+  }
 });
 
 test('live status counts down to departure and is singular on the last day', () => {
