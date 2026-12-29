@@ -34,7 +34,7 @@ test('hero keeps the title, the dates and a static live fallback without script'
   assert.match(html, /id="trip-live"[^>]*>[^<]+</);
 });
 
-test('the Route plan tab is the literal plan link', () => {
+test('the bar links to the route plan', () => {
   assert.match(html, /<a class="plan-link" href="\.\/plan\.html"/);
 });
 
@@ -53,25 +53,47 @@ test('every image has alt text and explicit size; script-filled pictures record 
     assert.match(tag, /\bheight="\d+"/, tag);
   }
   assert.match(html, /function keepSize[\s\S]*setAttribute\('width'[\s\S]*setAttribute\('height'/);
-  assert.match(html, /keepSize\(preview\.image\)/);
   assert.match(html, /keepSize\(image\)/);
 });
 
 test('every found picture shown on the page is credited in the footer', async () => {
   const credits = JSON.parse(await read('assets/found/credits.json'));
-  const shown = [...html.matchAll(/assets\/found\/([\w.-]+)/g)].map(m => m[1]);
-  assert.ok(shown.length >= 3);
-  for (const file of new Set(shown)) {
+  const shown = new Set([...html.matchAll(/assets\/found\/([\w.-]+)/g)].map(m => m[1]));
+  const imprint = html.match(/class="imprint"[\s\S]*?<\/p>/)?.[0] ?? '';
+  assert.ok(shown.size >= 1);
+  for (const file of shown) {
     await access(new URL(`assets/found/${file}`, root));
-    assert.ok(JSON.stringify(credits).includes(file), `${file} missing from credits.json`);
+    const credit = credits.find(item => item.file.endsWith(file));
+    assert.ok(credit, `${file} missing from credits.json`);
+    const [author] = credit.creator.split(' from '); // Commons names some authors "X from Y"
+    assert.ok(imprint.includes(author), `${author} not credited`);
+    assert.ok(imprint.includes(credit.license), `${credit.license} not named for ${file}`);
   }
-  assert.match(html, /class="imprint"/);
-  for (const name of ['Olivier Bruchez', 'Benjamin Smith', 'Lorenz Poffet', 'Paul Wilkinson']) assert.ok(html.includes(name), name);
 });
 
-test('stylesheet keeps the roadbook rules: square corners, no shadows, no pill radii', () => {
-  assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, ''), /border-radius:\s*(?!0\b)[1-9]/);
-  assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/box-shadow:\s*none[^;]*;/g, ''), /box-shadow|backdrop-filter|gradient\(/);
+test('search and status filter stay hidden until there are enough stories to need them', () => {
+  assert.match(html, /<div class="tools" id="tools"[^>]*\bhidden\b/);
+  assert.match(html, /const TOOLS_FROM = \d+;/);
+  assert.match(html, /getElementById\('tools'\)\.hidden = state\.entries\.length < TOOLS_FROM/);
+});
+
+test('journal keeps one of each: no statistics, preview pane, view switcher or decorative cards', () => {
+  assert.doesNotMatch(html, /summary-row|class="preview"|view-switcher|class="slip|class="folder|postcard/);
+  assert.equal(html.match(/<nav\b/g).length, 1);
+});
+
+test('newest story comes first in the list while the map keeps the travel order', () => {
+  assert.match(html, /const newestFirst = entries => \[\.\.\.entries\]\.sort\(\(a, b\) => b\.route_order - a\.route_order\)/);
+  assert.match(html, /const sorted = \[\.\.\.entries\]\.sort\(\(a, b\) => a\.route_order - b\.route_order\)/);
+});
+
+test('loading the data never starts an animated zoom that would override the fit to all stories', () => {
+  const init = html.match(/async function init\(\)[\s\S]*?\n    }\n/)[0];
+  assert.doesNotMatch(init, /setView/);
+});
+
+test('one finger scrolls the page over the journal map on touch screens', () => {
+  assert.match(html, /dragging: !window\.matchMedia\('\(pointer: coarse\)'\)\.matches/);
 });
 
 test('reduced motion turns animation and transitions off', () => {

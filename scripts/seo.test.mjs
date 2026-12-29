@@ -69,8 +69,10 @@ for (const page of pages) {
 }
 
 test('mobile itinerary shows every stage without a horizontal scrolling strip', async () => {
+  const html = await read('index.html');
   const css = await read('design-system.css');
-  assert.match(css, /\.slips\s*\{[^}]*flex-direction:\s*column[^}]*overflow-x:\s*visible/s);
+  assert.equal(html.match(/<li class="stage">/g)?.length, 6);
+  assert.doesNotMatch(css, /overflow-x:\s*(?:auto|scroll)/);
 });
 
 test('sitemap lists exactly the two canonical pages with HTTPS URLs', async () => {

@@ -28,8 +28,8 @@
   </script>
   <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/favicon.svg">
   <link rel="preconnect" href="https://unpkg.com">
-  <link rel="preload" href="./assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts.css">
   <script>
     // Apply the saved/system theme before the page paints.
@@ -48,75 +48,40 @@
 </head>
 <body>
 
-<header id="header">
-  <a class="back-link" href="./"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Journal</a>
-  <h1 class="h-title">Elternzeit · Andalusien &amp; Algarve</h1>
-  <p class="h-dates"><time datetime="2027-02-08">08.02.</time>–<time datetime="2027-04-25">25.04.2027</time></p>
-  <p class="h-sub">Hyundai ab München · Puffer bis 27.04.<br>Routenentwurf · nicht gebucht · ohne Flüge</p>
-  <button id="btn-plan" class="btn btn-primary" type="button">Etappen ansehen</button>
+<header id="bar">
+  <a class="back-link" href="./"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Journal</a>
+  <button type="button" id="btn-theme" class="icon-button" aria-label="Dunkles Farbschema" aria-pressed="false">
+    <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+  </button>
 </header>
 
-<div id="tools">
-  <button type="button" id="btn-theme" class="btn" aria-pressed="false">Dunkel</button>
-  <button type="button" id="btn-replay" class="btn btn-icon" title="Animation wiederholen" aria-label="Animation wiederholen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 3v5h5"/></svg></button>
-  <button type="button" id="btn-fs" class="btn btn-icon" title="Vollbild" aria-label="Vollbild umschalten"><svg class="off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
-</div>
+<div id="map" role="region" aria-label="Routenkarte"></div>
 
-<div id="stats" role="group" aria-label="Reise in Zahlen">
-  <div class="stat"><div class="stat-val" id="stop-count">21</div><div class="stat-label">Stationen</div></div>
-  <div class="stat"><div class="stat-val" id="country-count">5</div><div class="stat-label">Länder</div></div>
-  <div class="stat"><div class="stat-val" id="night-counter">76</div><div class="stat-label">Nächte</div></div>
-  <div class="stat"><div class="stat-val">2</div><div class="stat-label">Puffertage</div></div>
-</div>
-
-<main id="map" aria-label="Routenkarte"></main>
-
-<aside id="panel" tabindex="-1" aria-label="Etappendetails">
-  <div class="panel-head">
-    <div class="p-info">
-      <p class="p-num" id="p-num">Station 1 von 21</p>
-      <h2 class="p-name" id="p-name">München</h2>
-      <p class="p-country" id="p-country">Deutschland</p>
-    </div>
-    <button type="button" class="btn btn-icon p-close" id="p-close" aria-label="Etappen schließen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  </div>
-  <div class="panel-body">
-    <p class="p-type"><span class="p-glyph" id="p-glyph" aria-hidden="true"></span><span id="p-badge">Start</span></p>
-    <p class="p-desc" id="p-desc"></p><p id="p-nights"></p>
-    <div class="p-dates">
-      <div class="p-date">
-        <div class="p-date-val" id="p-arrival">08.02.2027</div>
-        <div class="p-date-label">Ankunft</div>
-      </div>
-      <div class="p-date">
-        <div class="p-date-val" id="p-departure">08.02.2027</div>
-        <div class="p-date-label">Weiterfahrt</div>
-      </div>
-    </div>
-    <div class="p-progress">
-      <div class="p-progress-label">
-        <span>Zeit im Reiseplan</span><span id="p-prog-pct">0%</span>
-      </div>
-      <div class="p-progress-bar">
-        <div class="p-progress-fill" id="p-prog-bar" style="width:0%"></div>
-      </div>
-    </div>
-    <h2 class="itinerary-title">Ideen vor Ort</h2>
-    <ul class="p-activities" id="p-activities"></ul>
-    <p class="plan-note">Unverbindliche Vorschläge, kein festes Programm. Öffnungszeiten, Tickets, Zugänglichkeit und Wetter vorab prüfen.</p>
-    <a class="btn wiki-btn" id="p-wiki" href="#" target="_blank" rel="noopener noreferrer">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      Mehr zum Ort
-    </a>
-    <p class="plan-note">Die Linien verbinden die Stationen schematisch und zeigen keine berechnete Straßenroute. Dauer, Unterkünfte und Fahrzeiten sind noch nicht gebucht bzw. geprüft. Überlappende Marker zeigen mehrere Etappen zur Auswahl.</p>
-    <h2 class="itinerary-title">Alle Etappen</h2>
+<main id="panel">
+  <section id="view-list" aria-labelledby="plan-title">
+    <h1 id="plan-title">Andalusien &amp; Algarve</h1>
+    <p class="facts"><strong>8. Februar – 25. April 2027</strong><br><span id="stop-count">21</span> Stationen, <span id="night-counter">76</span> Nächte, <span id="country-count">5</span> Länder</p>
     <nav id="itinerary" aria-label="Geplante Etappen"></nav>
-  </div>
-  <div class="panel-nav">
-    <button type="button" class="btn nav-btn" id="btn-prev">Zurück</button>
-    <button type="button" class="btn nav-btn" id="btn-next">Weiter</button>
-  </div>
-</aside>
+    <p class="note">Routenentwurf, noch nicht gebucht. Mit dem Hyundai ab München, ohne Flüge, mit zwei Puffertagen bis 27. April. Die Linien verbinden die Stationen schematisch und zeigen keine berechnete Straßenroute.</p>
+  </section>
+
+  <section id="view-stop" aria-labelledby="p-name" tabindex="-1" hidden>
+    <button type="button" class="text-button" id="btn-all"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Alle Etappen</button>
+    <p class="p-num" id="p-num">Station 1 von 21</p>
+    <h2 class="p-name" id="p-name">München</h2>
+    <p class="p-stay" id="p-stay">8. Feb.</p>
+    <p id="p-desc"></p>
+    <h2>Ideen vor Ort</h2>
+    <ul class="p-activities" id="p-activities"></ul>
+    <p class="note">Unverbindliche Vorschläge. Öffnungszeiten, Tickets, Zugänglichkeit und Wetter vorab prüfen.</p>
+    <a class="p-wiki" id="p-wiki" href="https://en.wikipedia.org/wiki/Munich" target="_blank" rel="noopener noreferrer">Mehr zum Ort bei Wikipedia</a>
+    <div class="stop-nav">
+      <button type="button" class="button" id="btn-prev">Zurück</button>
+      <button type="button" class="button" id="btn-next">Weiter</button>
+    </div>
+  </section>
+</main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -513,39 +478,39 @@ const ROUTE = [
 ];
 
 const STOPS = ROUTE;
-const DETAILS = Object.fromEntries(ROUTE.map(stop => [stop.n, stop]));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nightsAt = stop => (Date.parse(stop.departure) - Date.parse(stop.arrival)) / 86400000;
-const TOTAL_NIGHTS = ROUTE.reduce((sum, stop) => sum + nightsAt(stop), 0);
-const COUNTRY_COUNT = new Set(ROUTE.map(stop => stop.countryCode)).size;
-const formatDate = value => new Intl.DateTimeFormat('de-DE', {
-  day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC'
-}).format(new Date(value + 'T00:00:00Z'));
+const dayFormat = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const formatDate = value => dayFormat.format(new Date(value + 'T00:00:00Z'));
+
+// "12.–26. Feb. · 14 Nächte" for a stay, one day for the departure and the return.
+function stayLabel(stop) {
+  if (stop.type === 'start') return `${formatDate(stop.arrival)} · Start`;
+  if (stop.type === 'end') return `${formatDate(stop.arrival)} · Rückkehr`;
+  const nights = nightsAt(stop);
+  const days = dayFormat.formatRange(Date.parse(stop.arrival), Date.parse(stop.departure));
+  return `${days} · ${nights} ${nights === 1 ? 'Nacht' : 'Nächte'}`;
+}
 
 document.getElementById('stop-count').textContent = STOPS.length;
-document.getElementById('country-count').textContent = COUNTRY_COUNT;
+document.getElementById('country-count').textContent = new Set(STOPS.map(stop => stop.countryCode)).size;
+document.getElementById('night-counter').textContent = STOPS.reduce((sum, stop) => sum + nightsAt(stop), 0);
+
 const itinerary = document.getElementById('itinerary');
-ROUTE.forEach((stop, idx) => {
+STOPS.forEach((stop, idx) => {
   const button = document.createElement('button');
   button.type = 'button';
-  const nights = nightsAt(stop);
-  const stay = stop.type === 'start' ? 'Start' : stop.type === 'end' ? 'Rückkehr' : `${nights} ${nights === 1 ? 'Nacht' : 'Nächte'}`;
+  button.className = `type-${stop.type}`;
   button.innerHTML = '<span class="it-n"></span><span class="it-t"><strong></strong><span></span></span>';
   button.querySelector('.it-n').textContent = stop.n;
   button.querySelector('strong').textContent = stop.name;
-  button.querySelector('.it-t span').textContent = `${formatDate(stop.arrival)} · ${stay}`;
+  button.querySelector('.it-t span').textContent = stayLabel(stop);
   button.addEventListener('click', () => openPanel(idx));
   itinerary.append(button);
 });
 
 // ── Map init ──────────────────────────────────────────────────
-const map = L.map('map', {
-  center: [43, 2],
-  zoom: 5,
-  zoomControl: false,
-  preferCanvas: false,
-  zoomSnap: 0.25,
-});
+const map = L.map('map', { center: [43, 2], zoom: 5, zoomControl: false, zoomSnap: 0.25 });
 
 // Light tiles in the light theme, dark tiles in the dark theme (same sources as the journal map).
 const tileUrl = theme => `https://{s}.basemaps.cartocdn.com/${theme === 'dark' ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}{r}.png?key=cb1_2htp_1_41c93b5f35f255820048b038`;
@@ -558,22 +523,21 @@ const tileLayer = L.tileLayer(tileUrl(document.documentElement.dataset.theme), {
 L.control.zoom({ position: 'bottomright', zoomInTitle: 'Vergrößern', zoomOutTitle: 'Verkleinern' }).addTo(map);
 
 // ── State ─────────────────────────────────────────────────────
-const drawnLines  = [];
-const markerObjs  = [];
-let   animIndex   = 0;
-let   animTimer   = null;
-let   activePanelIdx = -1;
-let   returnFocus = null;
+const markerObjs = [];
+// Pixels between two stops before their markers merge; a small map needs more air.
+const markerGap = () => (map.getSize().x < 600 ? 48 : 40);
+let activePanelIdx = -1;
 
 // ── Theme ─────────────────────────────────────────────────────
 const themeButton = document.getElementById('btn-theme');
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-const routeColor = () => getComputedStyle(document.documentElement).getPropertyValue('--route').trim();
+const routeColor = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+let routeLine = null;
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
   tileLayer.setUrl(tileUrl(theme));
-  drawnLines.forEach(line => line.setStyle({ color: routeColor() }));
+  routeLine?.setStyle({ color: routeColor() });
 }
 applyTheme(document.documentElement.dataset.theme);
 themeButton.addEventListener('click', () => {
@@ -587,7 +551,7 @@ systemTheme.addEventListener('change', event => {
   if (savedTheme !== 'light' && savedTheme !== 'dark') applyTheme(event.matches ? 'dark' : 'light');
 });
 
-// ── Route animation and collision-free marker grouping ──────
+// ── Collision-free marker grouping ───────────────────────────
 // Cluster in screen pixels, not geographical distance: repeat visits and
 // nearby cities must remain individually selectable at every zoom level.
 // Complete-link grouping prevents chains of distant stops merging together.
@@ -610,27 +574,17 @@ function clusterStopsByPixelDistance(stops, project, minimumGap = 48) {
   return groups.map(group => group.stops);
 }
 
-// Shape carries the type: square = start and return, circle = stop on the way,
-// diamond = long stay, wide block = several stops merged at this zoom.
-const MARKER_SHAPES = {
-  start:   '<rect class="mk-shape" x="8" y="8" width="28" height="28"/>',
-  end:     '<rect class="mk-shape" x="8" y="8" width="28" height="28"/>',
-  drive:   '<circle class="mk-shape" cx="22" cy="22" r="14"/>',
-  stay:    '<polygon class="mk-shape" points="22,3 41,22 22,41 3,22"/>',
-  cluster: '<rect class="mk-shape" x="3" y="9" width="38" height="26"/>',
-};
-const markerSvg = (type, label, size = 44) =>
-  `<svg width="${size}" height="${size}" viewBox="0 0 44 44" aria-hidden="true" focusable="false">${MARKER_SHAPES[type]}<text class="mk-num" x="22" y="23">${label}</text></svg>`;
-
+// One round marker for everything: filled for a long stay, light for a stop on the way.
+// Places visited twice show both station numbers.
 function buildIcon(group) {
-  const multiple = group.length > 1;
-  const label = multiple ? `${group.length}×` : group[0].n;
-  const type = multiple ? 'cluster' : group[0].type;
+  const label = group.length > 2 ? `${group.length}×` : group.map(stop => stop.n).join(' · ');
+  const type = group.some(stop => stop.type === 'stay') ? 'stay' : 'drive';
+  const width = group.length === 2 ? 52 : 30;
   return L.divIcon({
-    className: '',
-    html: `<div class="marker-wrap"><div class="marker-pin type-${type}">${markerSvg(type, label)}</div></div>`,
-    iconSize: [44, 44],
-    iconAnchor: [22, 22],
+    className: 'marker-hit',
+    html: `<span class="marker type-${type}">${label}</span>`,
+    iconSize: [width, 30],
+    iconAnchor: [width / 2, 15],
   });
 }
 
@@ -638,13 +592,12 @@ function stopPicker(group) {
   const picker = document.createElement('div');
   picker.className = 'route-stop-picker';
   const title = document.createElement('strong');
-  title.textContent = `${group.length} Etappen – bitte auswählen`;
+  title.textContent = 'Etappe auswählen';
   picker.append(title);
   for (const stop of group) {
     const button = document.createElement('button');
     button.type = 'button';
-    const kind = stop.type === 'start' ? 'Start' : stop.type === 'end' ? 'Rückkehr' : stop.name;
-    button.textContent = `${stop.n}. ${kind} · ${formatDate(stop.arrival)}`;
+    button.textContent = `${stop.n}. ${stop.name} · ${formatDate(stop.arrival)}`;
     button.addEventListener('click', () => {
       map.closePopup();
       openPanel(stop.n - 1);
@@ -656,20 +609,18 @@ function stopPicker(group) {
 }
 
 function highlightActiveMarker() {
-  document.querySelectorAll('.marker-pin').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.marker').forEach(el => el.classList.remove('active'));
   if (activePanelIdx < 0) return;
   const group = markerObjs.find(item => item.stopIndexes.includes(activePanelIdx));
-  const pin = group?.marker.getElement()?.querySelector('.marker-pin');
-  if (pin) pin.classList.add('active');
+  group?.marker.getElement()?.querySelector('.marker')?.classList.add('active');
 }
 
 function refreshMarkers() {
   map.closePopup();
   markerObjs.forEach(item => map.removeLayer(item.marker));
   markerObjs.length = 0;
-  const visibleStops = STOPS.slice(0, animIndex);
   const groups = clusterStopsByPixelDistance(
-    visibleStops, stop => map.latLngToLayerPoint([stop.lat, stop.lng])
+    STOPS, stop => map.latLngToLayerPoint([stop.lat, stop.lng]), markerGap()
   );
   for (const group of groups) {
     // The route line always uses the actual coordinates; only the marker
@@ -684,7 +635,7 @@ function refreshMarkers() {
     if (group.length === 1) {
       marker.on('click', () => openPanel(group[0].n - 1));
     } else {
-      marker.bindPopup(stopPicker(group), { maxWidth: 300, autoPanPadding: [30, 30] });
+      marker.bindPopup(stopPicker(group), { maxWidth: 260, autoPanPadding: [12, 12] });
     }
     markerObjs.push({ marker, stopIndexes: group.map(stop => stop.n - 1) });
   }
@@ -693,132 +644,80 @@ function refreshMarkers() {
 
 map.on('zoomend', refreshMarkers);
 
-function drawNextStep() {
-  if (animIndex >= STOPS.length) {
-    onAnimComplete();
-    return;
-  }
+// ── Route line and view ───────────────────────────────────────
+routeLine = L.polyline(STOPS.map(stop => [stop.lat, stop.lng]), { color: routeColor(), weight: 3, lineJoin: 'round' }).addTo(map);
 
-  const stop = STOPS[animIndex];
-
-  if (animIndex > 0) {
-    const prev = STOPS[animIndex - 1];
-    // main line
-    const pl = L.polyline([[prev.lat, prev.lng], [stop.lat, stop.lng]], {
-      color: routeColor(),
-      weight: 4,
-      opacity: 1,
-      lineCap: 'butt',
-    }).addTo(map);
-    drawnLines.push(pl);
-  }
-
-  animIndex++;
-  refreshMarkers();
-  animTimer = setTimeout(drawNextStep, reduceMotion ? 0 : 230);
+// Leaflet ignores a move that arrives while it is zooming, so keep the latest one and run it afterwards.
+let zooming = false;
+let pendingMove = null;
+map.on('zoomstart', () => { zooming = true; });
+map.on('zoomend', () => {
+  zooming = false;
+  const move = pendingMove;
+  pendingMove = null;
+  if (move) setTimeout(moveMap, 0, move);
+});
+function moveMap(move) {
+  if (zooming) pendingMove = move; else move();
 }
 
-function onAnimComplete() {
-  animTimer = null;
-  document.getElementById('night-counter').textContent = TOTAL_NIGHTS;
-  const bounds = L.latLngBounds(STOPS.map(s => [s.lat, s.lng]));
-  // Keep the whole route clear of the title card (top, phone) and the figures (bottom).
-  const phone = window.innerWidth <= 600;
-  const fit = {
-    paddingTopLeft: [70, phone ? document.getElementById('header').offsetHeight + 24 : 70],
-    paddingBottomRight: [70, phone ? 130 : 110],
-    animate: !reduceMotion, duration: 1.2,
-  };
-  setTimeout(() => map.fitBounds(bounds, fit), reduceMotion ? 0 : 300);
+function fitRoute(animate = !reduceMotion) {
+  moveMap(() => map.fitBounds(routeLine.getBounds(), { padding: [28, 28], animate }));
 }
 
-function resetAnimation() {
-  if (animTimer) clearTimeout(animTimer);
-  drawnLines.forEach(l => map.removeLayer(l));
-  drawnLines.length = 0;
-  markerObjs.forEach(item => map.removeLayer(item.marker));
-  markerObjs.length = 0;
-  animIndex = 0;
-  document.getElementById('night-counter').textContent = TOTAL_NIGHTS;
-  closePanel();
-  map.setView([43, 2], 5, { animate: true });
-  animTimer = setTimeout(drawNextStep, reduceMotion ? 0 : 600);
+function focusStop(stop) {
+  moveMap(() => map.setView([stop.lat, stop.lng], Math.max(map.getZoom(), 7), { animate: !reduceMotion }));
 }
 
-// ── Panel ─────────────────────────────────────────────────────
+// ── Panel: the list, or one stage in its place ────────────────
+let listScroll = 0;
+function showView(name) {
+  const panel = document.getElementById('panel');
+  const list = document.getElementById('view-list');
+  const detail = document.getElementById('view-stop');
+  if (name === 'stop' && detail.hidden) listScroll = panel.scrollTop;
+  list.hidden = name === 'stop';
+  detail.hidden = name !== 'stop';
+  panel.scrollTop = name === 'stop' ? 0 : listScroll;
+  if (name === 'stop') detail.focus({ preventScroll: true });
+}
+
 function openPanel(idx) {
   activePanelIdx = idx;
   const stop = STOPS[idx];
-  const d    = DETAILS[stop.n];
-  const pct = Math.round((Date.parse(stop.arrival) - Date.parse(STOPS[0].arrival)) / (TOTAL_NIGHTS * 86400000) * 100);
 
-  document.getElementById('p-num').textContent     = `Station ${stop.n} von ${STOPS.length}`;
-  document.getElementById('p-name').textContent    = stop.name;
-  document.getElementById('p-country').textContent = d.country;
-  document.getElementById('p-desc').textContent    = d.desc;
+  document.getElementById('p-num').textContent = `Station ${stop.n} von ${STOPS.length} · ${stop.country}`;
+  document.getElementById('p-name').textContent = stop.name;
+  document.getElementById('p-stay').textContent = stayLabel(stop);
+  document.getElementById('p-desc').textContent = stop.desc;
   document.getElementById('p-activities').replaceChildren(...stop.activities.map(activity => {
     const item = document.createElement('li');
     item.textContent = activity;
     return item;
   }));
-  document.getElementById('p-arrival').textContent = formatDate(stop.arrival);
-  document.getElementById('p-departure').textContent = formatDate(stop.departure);
-  const nights = nightsAt(stop);
-  document.getElementById('p-nights').textContent = stop.type === 'start' ? 'Start am 8. Februar 2027' : stop.type === 'end' ? 'Rückkehr am 25. April · 2 Tage Puffer bis 27. April' : `${nights} ${nights === 1 ? 'Nacht' : 'Nächte'} · geplant`;
-  document.getElementById('p-prog-pct').textContent = `${pct}%`;
-  document.getElementById('p-wiki').href = d.wiki;
-
-  const bar = document.getElementById('p-prog-bar');
-  requestAnimationFrame(() => { bar.style.width = pct + '%'; });
-
-  const typeLabel = stop.type === 'start' ? 'Start' : stop.type === 'end' ? 'Rückkehr' : stop.type === 'stay' ? 'Langer Aufenthalt' : 'Etappe';
-  document.getElementById('p-badge').textContent = typeLabel;
-  const glyph = document.getElementById('p-glyph');
-  glyph.className = `p-glyph type-${stop.type}`;
-  glyph.innerHTML = markerSvg(stop.type, '', 36);
-  itinerary.querySelectorAll('button').forEach((item, i) => {
-    if (i === idx) item.setAttribute('aria-current', 'true'); else item.removeAttribute('aria-current');
-  });
-
+  document.getElementById('p-wiki').href = stop.wiki;
   document.getElementById('btn-prev').toggleAttribute('disabled', idx === 0);
   document.getElementById('btn-next').toggleAttribute('disabled', idx === STOPS.length - 1);
 
-  const panel = document.getElementById('panel');
-  if (!panel.classList.contains('open')) {
-    returnFocus = document.activeElement;
-    panel.classList.add('open');
-    document.body.classList.add('panel-open');
-    panel.focus({ preventScroll: true });
-  }
-  document.querySelector('.panel-body').scrollTop = 0;
-
-  // Also highlight shared markers representing repeat visits.
+  showView('stop');
+  focusStop(stop);
   highlightActiveMarker();
-
-  // Centre the stop in the part of the map the panel leaves free.
-  const panelBox = document.getElementById('panel');
-  const sheet = panelBox.offsetWidth > window.innerWidth * 0.9;
-  const shift = L.point(sheet ? 0 : panelBox.offsetWidth / 2, sheet ? panelBox.offsetHeight / 2 : 0);
-  const target = map.unproject(map.project([stop.lat, stop.lng]).add(shift));
-  map.panTo(target, { animate: true, duration: 0.6 });
 }
 
-function closePanel(restoreFocus = false) {
-  document.getElementById('panel').classList.remove('open');
-  document.body.classList.remove('panel-open');
-  if (restoreFocus === true && returnFocus && document.contains(returnFocus)) returnFocus.focus();
-  returnFocus = null;
+function closePanel() {
+  if (activePanelIdx < 0) return;
+  const idx = activePanelIdx;
   activePanelIdx = -1;
+  showView('list');
+  itinerary.children[idx].focus();
   highlightActiveMarker();
+  fitRoute();
 }
 
-document.getElementById('btn-plan').addEventListener('click', () => openPanel(0));
-
-document.getElementById('p-close').addEventListener('click', () => closePanel(true));
+document.getElementById('btn-all').addEventListener('click', closePanel);
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && activePanelIdx >= 0) closePanel(true);
+  if (event.key === 'Escape') closePanel();
 });
-
 document.getElementById('btn-prev').addEventListener('click', () => {
   if (activePanelIdx > 0) openPanel(activePanelIdx - 1);
 });
@@ -826,30 +725,15 @@ document.getElementById('btn-next').addEventListener('click', () => {
   if (activePanelIdx < STOPS.length - 1) openPanel(activePanelIdx + 1);
 });
 
-// close panel on map click
-map.on('click', () => closePanel());
-
-// ── Fullscreen ────────────────────────────────────────────────
-document.getElementById('btn-fs').addEventListener('click', () => {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen().catch(() => {});
-  } else {
-    document.exitFullscreen().catch(() => {});
-  }
-});
-
-document.addEventListener('fullscreenchange', () => {
-  const fs = document.getElementById('btn-fs');
-  fs.dataset.on = String(Boolean(document.fullscreenElement));
-  fs.setAttribute('aria-label', document.fullscreenElement ? 'Vollbild beenden' : 'Vollbild umschalten');
-  fs.title = document.fullscreenElement ? 'Vollbild beenden' : 'Vollbild';
-});
-
-// ── Replay ────────────────────────────────────────────────────
-document.getElementById('btn-replay').addEventListener('click', resetAnimation);
-
 // ── Start ─────────────────────────────────────────────────────
-animTimer = setTimeout(drawNextStep, reduceMotion ? 0 : 900);
+fitRoute(false);
+refreshMarkers();
+
+// Turning the phone changes the size of the map: keep the route, or the open stage, in view.
+new ResizeObserver(() => {
+  map.invalidateSize({ pan: false });
+  if (activePanelIdx < 0) fitRoute(false); else focusStop(STOPS[activePanelIdx]);
+}).observe(document.getElementById('map'));
 </script>
 
 </body>

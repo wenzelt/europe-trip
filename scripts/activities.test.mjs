@@ -29,11 +29,7 @@ test('opening each stop replaces the list and renders proposals as text', () => 
   const source = html.match(/function openPanel\(idx\) \{[\s\S]*?\n\}/)[0];
   const openPanel = runInNewContext(`${source}; openPanel`, {
     STOPS: route, DETAILS: Object.fromEntries(route.map(stop => [stop.n, stop])),
-    TOTAL_NIGHTS: 76, document, formatDate: value => value, nightsAt: () => 1,
-    requestAnimationFrame: fn => fn(), markerSvg: () => '',
-    itinerary: { querySelectorAll: () => [] }, highlightActiveMarker() {},
-    window: { innerWidth: 1440 }, L: { point() {} },
-    map: { project: () => ({ add() {} }), unproject() {}, panTo() {} },
+    document, stayLabel: () => '1 Nacht', showView() {}, highlightActiveMarker() {}, focusStop() {},
   });
   for (const [idx, stop] of route.entries()) {
     openPanel(idx);

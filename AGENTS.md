@@ -236,4 +236,4 @@ The entire site documents the family’s parental-leave journey from 8 February 
 
 ## Route plan page
 
-`plan.html` is a separate page with the planned 2027 route. The journal links to it from the “Route plan” button in the top-right of `index.html`, and it links back with “← Journal”. Blog posts never touch `plan.html`; changing the route is a product change that must keep `node scripts/validate-plan.mjs` passing, including both navigation links.
+`plan.html` is a separate page with the planned 2027 route. The journal links to it from the “Route plan” link in the top bar of `index.html`, and it links back with “← Journal”. Blog posts never touch `plan.html`; changing the route is a product change that must keep `node scripts/validate-plan.mjs` passing, including both navigation links.

@@ -28,13 +28,12 @@
     }
   </script>
   <link rel="preconnect" href="https://unpkg.com">
-  <link rel="preload" href="./assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./tokens.css">
   <link rel="stylesheet" href="./fonts.css">
   <script>
-    // Apply the saved/system theme before the page paints; mark that scripts run so entrances can wait for scroll.
-    document.documentElement.classList.add('js');
+    // Apply the saved/system theme before the page paints.
     try {
       const savedTheme = localStorage.getItem('journal-theme');
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -50,182 +49,86 @@
 <body>
   <a class="skip-link" href="#journal">Skip to the journal</a>
 
-  <header class="hero">
-    <div class="topbar">
-      <p class="route-line">Munich – Tarifa – Algarve – Munich</p>
-      <button class="theme-toggle button button-quiet" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">Dark theme</button>
-    </div>
-
-    <div class="hero-head">
-      <h1 id="trip-title">Our Parental Leave in Europe</h1>
-      <p class="subtitle" id="trip-subtitle">8 February to 25 April 2027 – travelling by car, staying in Airbnbs, and making time for the places in between.</p>
-    </div>
-
-    <div class="roadbook">
-      <div class="folder folder-front">
-        <a class="tab-link" href="#journal" data-view-link="journal">Journal</a>
-        <div class="folder-body front-body">
-          <div class="front-copy">
-            <p class="dates">8 Feb – 25 Apr 2027</p>
-            <p class="live" id="trip-live">76 nights on the road</p>
-            <p class="facts">21 stations, 5 countries, and 2 buffer days to 27 April.</p>
-            <a class="button button-primary" href="#journal" data-view-link="journal">Read the journal</a>
-          </div>
-          <figure class="front-picture">
-            <img src="./assets/found/playa-de-los-lances-tarifa.jpg" width="1300" height="975" fetchpriority="high"
-              alt="Playa de los Lances near Tarifa: wooden dune fences, grass and Atlantic surf under a bright sky">
-            <figcaption>Playa de los Lances, Tarifa. A found picture, not ours.</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="folder folder-map">
-        <a class="tab-link" href="#trip-map" data-view-link="map">Map</a>
-        <div class="folder-body">
-          <p class="strip-note">Every entry, pinned to the road</p>
-          <a class="strip-link" href="#trip-map" data-view-link="map" tabindex="-1" aria-hidden="true"></a>
-        </div>
-      </div>
-
-      <div class="folder folder-route">
-        <a class="plan-link" href="./plan.html">Route plan</a>
-        <div class="folder-body">
-          <p class="strip-note">All 21 stations, with dates</p>
-          <a class="strip-link" href="./plan.html" tabindex="-1" aria-hidden="true"></a>
-        </div>
-      </div>
-    </div>
+  <header class="bar">
+    <nav aria-label="Main">
+      <a href="#journal">Journal</a>
+      <a class="map-link" href="#trip-map">Map</a>
+      <a class="plan-link" href="./plan.html">Route plan</a>
+    </nav>
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+      <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+    </button>
   </header>
 
-  <nav class="view-switcher" aria-label="Switch between journal and map">
-    <button type="button" data-view="journal" aria-controls="journal" aria-pressed="true">Journal</button>
-    <button type="button" data-view="map" aria-controls="trip-map" aria-pressed="false">Map</button>
-  </nav>
-
-  <main class="layout" data-mobile-view="journal">
-    <section class="journal" id="journal" aria-labelledby="journal-title" tabindex="-1">
-      <div class="journal-controls">
-        <h2 id="journal-title" data-reveal style="--i:0">Stories from our parental leave.</h2>
-        <div class="toolbar" data-reveal style="--i:1">
-          <label for="search">Search the journal</label>
-          <input class="search" id="search" type="search" placeholder="Place, country, tag or text …" autocomplete="off">
-          <div class="filters" id="filters" role="group" aria-label="Filter by status">
-            <button class="filter" type="button" data-filter="alle" aria-pressed="true">All</button>
-            <button class="filter" type="button" data-filter="idee" aria-pressed="false">Ideas</button>
-            <button class="filter" type="button" data-filter="geplant" aria-pressed="false">Planned</button>
-            <button class="filter" type="button" data-filter="unterwegs" aria-pressed="false">On the road</button>
-            <button class="filter" type="button" data-filter="besucht" aria-pressed="false">Visited</button>
+  <main>
+    <section class="hero" aria-labelledby="trip-title">
+      <div class="hero-text">
+        <h1 id="trip-title">Our Parental Leave in Europe</h1>
+        <div class="hero-row">
+          <div>
+            <p class="dates">8 Feb – 25 Apr 2027</p>
+            <p class="live" id="trip-live">76 nights on the road</p>
           </div>
+          <a class="button" href="#journal">Read the journal</a>
         </div>
-
-        <div class="summary-row" role="group" aria-label="Travel statistics" data-reveal style="--i:2">
-          <div class="summary-item"><strong class="summary-value" id="place-count">-</strong><span class="summary-label">Places</span></div>
-          <div class="summary-item"><strong class="summary-value" id="country-count">-</strong><span class="summary-label">Countries</span></div>
-          <div class="summary-item"><strong class="summary-value" id="entry-count">-</strong><span class="summary-label">Entries</span></div>
-        </div>
-
-        <p class="visually-hidden" id="results-status" role="status"></p>
-        <div class="entry-list" id="entry-list" aria-busy="true">
-          <div class="loading-placeholder" role="status" aria-label="Loading entries">
-            <span></span><span></span><span></span>
-          </div>
-        </div>
-        <noscript><p class="error">The journal entries are loaded by a script. Please enable JavaScript to read them.</p></noscript>
       </div>
-
-      <aside class="preview" id="preview" aria-hidden="true" data-reveal style="--i:2" hidden>
-        <div class="preview-media">
-          <img id="preview-image" alt="" hidden>
-          <p class="preview-place" id="preview-place" lang="de"></p>
-        </div>
-        <div class="preview-text">
-          <p class="preview-meta" id="preview-meta"></p>
-          <h3 class="preview-title" id="preview-title" lang="de"></h3>
-          <p class="preview-summary" id="preview-summary" lang="de"></p>
-        </div>
-      </aside>
+      <img class="hero-photo" src="./assets/found/cadiz-playa-de-la-caleta.jpg" width="1700" height="1133" fetchpriority="high"
+        alt="Playa de la Caleta in Cádiz: green surf rolling onto a brown beach below the old town">
     </section>
 
-    <aside class="map-shell" id="trip-map" aria-labelledby="map-title">
-      <div class="map-title">
-        <h2 id="map-title" data-reveal style="--i:0">The trip on the map</h2>
-        <p class="map-badge" id="map-badge" data-reveal style="--i:1">Map &amp; places</p>
+    <div class="stories">
+      <section class="journal" id="journal" aria-labelledby="journal-title" tabindex="-1">
+        <h2 id="journal-title">Journal</h2>
+        <div class="tools" id="tools" role="search" hidden>
+          <input id="search" type="search" aria-label="Search the journal" placeholder="Search places and stories" autocomplete="off">
+          <select id="filter" aria-label="Filter by status">
+            <option value="alle">All stories</option>
+            <option value="idee">Ideas</option>
+            <option value="geplant">Planned</option>
+            <option value="unterwegs">On the road</option>
+            <option value="besucht">Visited</option>
+          </select>
+        </div>
+        <p class="visually-hidden" id="results-status" role="status"></p>
+        <div class="entry-list" id="entry-list" aria-busy="true">
+          <p class="notice">Loading stories …</p>
+        </div>
+        <noscript><p class="notice">The stories are loaded by a script. Please enable JavaScript to read them.</p></noscript>
+      </section>
+
+      <section class="map-section" id="trip-map" aria-labelledby="map-title">
+        <h2 id="map-title">Map</h2>
+        <div id="map"></div>
+      </section>
+    </div>
+
+    <section class="route" id="road" aria-labelledby="road-title">
+      <img class="route-photo" src="./assets/found/playa-de-los-lances-tarifa.jpg" width="1300" height="975" loading="lazy"
+        alt="Playa de los Lances near Tarifa: wooden dune fences, grass and Atlantic surf under a bright sky">
+      <div class="route-copy">
+        <h2 id="road-title">The route</h2>
+        <p class="lead" id="trip-subtitle">8 February to 25 April 2027 – travelling by car, staying in Airbnbs, and making time for the places in between.</p>
+        <ol class="stages">
+          <li class="stage"><h3>Alps and France</h3><p class="stage-dates">8 – 12 Feb</p><p>Bern, Lyon, Montpellier, Girona</p></li>
+          <li class="stage"><h3>Spanish coast</h3><p class="stage-dates">12 Feb – 20 Mar</p><p>Peñíscola, Alicante, Almería, Nerja, Sevilla</p></li>
+          <li class="stage"><h3>Tarifa</h3><p class="stage-dates">20 – 27 Mar</p><p>A kite week at the southern tip of Spain</p></li>
+          <li class="stage"><h3>Cádiz</h3><p class="stage-dates">27 Mar – 3 Apr</p><p>Easter in Cádiz and El Puerto de Santa María</p></li>
+          <li class="stage"><h3>Algarve</h3><p class="stage-dates">3 – 11 Apr</p><p>Tavira and the eastern Algarve</p></li>
+          <li class="stage"><h3>The way home</h3><p class="stage-dates">11 – 25 Apr</p><p>Nerja, Cartagena, Valencia, Girona, Montpellier, Lyon, Bern, Munich</p></li>
+        </ol>
+        <a class="button" href="./plan.html">See all 21 stops</a>
       </div>
-      <div id="map" data-reveal style="--i:2"></div>
-    </aside>
+    </section>
   </main>
 
-  <section class="showcase" id="road" aria-labelledby="road-title">
-    <img class="showcase-photo" src="./assets/found/cadiz-playa-de-la-caleta.jpg" width="1700" height="1133" loading="lazy"
-      alt="Playa de la Caleta in Cádiz: green surf rolling onto a brown beach below the old town">
-    <div class="showcase-copy">
-      <h2 id="road-title" data-reveal style="--i:0">The road, stop by stop</h2>
-      <p data-reveal style="--i:1">Munich to Tarifa is a long way, so we take it in short stages: a night in Bern, a night in Lyon, then down the Mediterranean coast to Andalusia.</p>
-      <p data-reveal style="--i:2">Tarifa for a week in March, Cádiz over Easter, the Algarve in April, and home to Munich on 25 April.</p>
-    </div>
-    <div class="slips" role="region" aria-label="The stages of the route" tabindex="0">
-      <article class="slip" style="--lift:44svh; --i:0" data-reveal>
-        <img src="./assets/found/lavaux-switzerland.jpg" width="1000" height="562" loading="lazy"
-          alt="Vineyard terraces and old houses above Lake Geneva in Lavaux, Switzerland">
-        <h3>Alps and France</h3>
-        <p class="slip-dates">8 – 12 Feb</p>
-        <p>Bern, Lyon, Montpellier, Girona.</p>
-      </article>
-      <article class="slip is-tilted-a" style="--lift:30svh; --i:1" data-reveal>
-        <h3>Spanish coast</h3>
-        <p class="slip-dates">12 Feb – 20 Mar</p>
-        <p>Peñíscola, Alicante, Almería, Nerja, Sevilla.</p>
-      </article>
-      <article class="slip" style="--lift:38svh; --i:2" data-reveal>
-        <h3>Tarifa</h3>
-        <p class="slip-dates">20 – 27 Mar</p>
-        <p>The kite week, at the southern tip of Spain.</p>
-      </article>
-      <article class="slip is-tilted-b" style="--lift:27svh; --i:3" data-reveal>
-        <h3>Cádiz</h3>
-        <p class="slip-dates">27 Mar – 3 Apr</p>
-        <p>Cádiz and El Puerto de Santa María, over Easter.</p>
-      </article>
-      <article class="slip" style="--lift:41svh; --i:4" data-reveal>
-        <h3>Algarve</h3>
-        <p class="slip-dates">3 – 11 Apr</p>
-        <p>Tavira and the eastern Algarve, in Portugal.</p>
-      </article>
-      <article class="slip is-tilted-a" style="--lift:33svh; --i:5" data-reveal>
-        <h3>The way home</h3>
-        <p class="slip-dates">11 – 25 Apr</p>
-        <p>Nerja, Cartagena, Valencia, Girona, Montpellier, Lyon, Bern, Munich.</p>
-      </article>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="postcard" data-reveal>
-      <svg class="scallops scallops-wide" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30 a50 30 0 0 1 100 0 a50 30 0 0 1 100 0 a50 30 0 0 1 100 0 a50 30 0 0 1 100 0 a50 30 0 0 1 100 0 a50 30 0 0 1 100 0 a50 30 0 0 1 100 0 a50 30 0 0 1 100 0 a50 30 0 0 1 100 0 a50 30 0 0 1 100 0 a50 30 0 0 1 100 0 a50 30 0 0 1 100 0 V30 H0 Z"/></svg>
-      <svg class="scallops scallops-narrow" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30 a100 30 0 0 1 200 0 a100 30 0 0 1 200 0 a100 30 0 0 1 200 0 a100 30 0 0 1 200 0 a100 30 0 0 1 200 0 a100 30 0 0 1 200 0 V30 H0 Z"/></svg>
-      <div class="postcard-body">
-        <div class="postcard-message">
-          <h2>See you on the road</h2>
-          <p>New entries appear in the journal as the trip happens. Until then, the route plan has every station and its dates.</p>
-        </div>
-        <div class="postcard-address">
-          <img class="stamp" src="./assets/found/ponta-da-piedade-lagos.jpg" width="520" height="346" loading="lazy"
-            alt="Sandstone rock stacks and kayaks at Ponta da Piedade, Algarve">
-          <ul>
-            <li><a href="#journal" data-view-link="journal">Read the journal</a></li>
-            <li><a href="#trip-map" data-view-link="map">Open the map</a></li>
-            <li><a href="./plan.html">See the route plan</a></li>
-            <li><a href="#top">Back to the top</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="imprint"><span>Pictures from Wikimedia Commons, not ours: Playa de los Lances by <a href="https://commons.wikimedia.org/wiki/File:Playa_de_los_Lances_(Tarifa)_(3).jpg">Olivier Bruchez</a> (CC BY-SA 2.0), Playa de la Caleta by <a href="https://commons.wikimedia.org/wiki/File:C%C3%A1diz_-_Playa_de_la_Caleta.jpg">Benjamin Smith</a> (CC BY-SA 4.0), Lavaux by <a href="https://commons.wikimedia.org/wiki/File:Lavaux_Switzerland.jpg">Lorenz Poffet</a> (CC BY-SA 4.0), Ponta da Piedade by <a href="https://commons.wikimedia.org/wiki/File:Ponta_da_Piedade,_Lagos_(20083809934).jpg">Paul Wilkinson</a> (CC BY 2.0).</span></p>
-    </div>
+  <footer class="footer">
+    <p class="imprint">Photographs of the coast from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:C%C3%A1diz_-_Playa_de_la_Caleta.jpg">Cádiz</a> by Benjamin Smith (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Playa_de_los_Lances_(Tarifa)_(3).jpg">Tarifa</a> by Olivier Bruchez (CC BY-SA 2.0).</p>
   </footer>
 
   <dialog id="entry-dialog" aria-labelledby="article-title">
     <div class="dialog-toolbar">
-      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close article" autofocus>×</button>
+      <button class="icon-button" id="dialog-close" type="button" aria-label="Close article" autofocus><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
     <div id="article-content"></div>
   </dialog>
@@ -237,7 +140,7 @@
     const tileUrl = theme => `https://{s}.basemaps.cartocdn.com/${theme === 'dark' ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}.png?key=cb1_2htp_1_41c93b5f35f255820048b038`;
     const themeButton = document.getElementById('theme-toggle');
     const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-    const accentColor = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#4f6238';
+    const accentColor = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#14566e';
     function applyTheme(theme) {
       document.documentElement.dataset.theme = theme;
       themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
@@ -275,14 +178,22 @@
     updateLive();
     setInterval(updateLive, 60000);
 
+    // Search and filter only earn their place once the list is long enough to need them.
+    const TOOLS_FROM = 6;
+    const newestFirst = entries => [...entries].sort((a, b) => b.route_order - a.route_order);
     const state = { data: null, entries: [], filter: 'alle', query: '', markers: new Map() };
     const statusLabels = { idee: 'Idea', geplant: 'Planned', unterwegs: 'On the road', besucht: 'Visited' };
-    const dateFormatter = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+    const dateFormatter = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
     let map = null;
     let markerLayer = null;
     if (window.L) {
-      map = L.map('map', { zoomControl: false, scrollWheelZoom: false }).setView([47, 10], 5);
+      // On touch screens one finger scrolls the page past the map; two fingers move and zoom it.
+      map = L.map('map', {
+        zoomControl: false,
+        scrollWheelZoom: false,
+        dragging: !window.matchMedia('(pointer: coarse)').matches
+      }).setView([47, 10], 5);
       L.control.zoom({ position: 'bottomright' }).addTo(map);
       tileLayer = L.tileLayer(tileUrl(document.documentElement.dataset.theme), {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
@@ -292,7 +203,7 @@
       markerLayer = L.layerGroup().addTo(map);
     } else {
       const message = document.createElement('p');
-      message.className = 'map-fallback';
+      message.className = 'notice';
       message.textContent = 'The map is unavailable. You can still read all journal entries.';
       document.getElementById('map').append(message);
     }
@@ -306,9 +217,9 @@
       return L.divIcon({
         className: '',
         html: `<div class="route-marker"><span>${order}</span></div>`,
-        iconSize: [38, 38],
-        iconAnchor: [19, 38],
-        popupAnchor: [0, -38]
+        iconSize: [36, 36],
+        iconAnchor: [18, 18],
+        popupAnchor: [0, -18]
       });
     }
 
@@ -325,42 +236,6 @@
       });
     }
 
-    // The preview shows the open card for whichever spine is pointed at or focused.
-    const preview = {
-      root: document.getElementById('preview'),
-      image: document.getElementById('preview-image'),
-      place: document.getElementById('preview-place'),
-      meta: document.getElementById('preview-meta'),
-      title: document.getElementById('preview-title'),
-      summary: document.getElementById('preview-summary')
-    };
-    let previewTimer = null;
-    function showPreview(entry, card) {
-      for (const item of document.querySelectorAll('.entry-card.is-active')) item.classList.remove('is-active');
-      card?.classList.add('is-active');
-      preview.root.hidden = false;
-      preview.root.classList.add('is-swapping');
-      clearTimeout(previewTimer);
-      previewTimer = setTimeout(() => {
-        if (entry.cover_image) {
-          preview.image.src = entry.cover_image;
-          preview.image.alt = `${entry.location.name} - cover image`;
-          preview.image.hidden = false;
-          preview.place.hidden = true;
-        } else {
-          preview.image.hidden = true;
-          preview.image.removeAttribute('src');
-          preview.place.textContent = entry.location.name;
-          preview.place.hidden = false;
-        }
-        preview.meta.textContent = `${statusLabels[entry.status] || entry.status} · ${entry.location.name}, ${entry.location.country} · ${formatDate(entry.date)}`;
-        preview.title.textContent = entry.title;
-        preview.summary.textContent = entry.summary;
-        preview.root.classList.remove('is-swapping');
-      }, preview.root.dataset.ready ? 120 : 0);
-      preview.root.dataset.ready = 'true';
-    }
-
     // Entry pictures carry no size in the data, so record the real size once loaded to keep the layout stable.
     function keepSize(image) {
       image.addEventListener('load', () => {
@@ -368,111 +243,87 @@
         image.setAttribute('height', image.naturalHeight);
       });
     }
-    keepSize(preview.image);
 
-    function createCard(entry, index) {
-      const card = document.createElement('button');
-      card.type = 'button';
+    // Every story gets the same line of facts; the status only matters while something has not happened yet.
+    function createMeta(entry) {
+      const meta = document.createElement('p');
+      meta.className = 'meta';
+      const date = document.createElement('time');
+      date.dateTime = entry.date;
+      date.textContent = formatDate(entry.date);
+      meta.append(date, ` · ${entry.location.name}`);
+      if (entry.status === 'idee' || entry.status === 'geplant') meta.append(` · ${statusLabels[entry.status]}`);
+      return meta;
+    }
+
+    function createCard(entry) {
+      const card = document.createElement('article');
       card.className = 'entry-card';
-      card.style.setProperty('--i', Math.min(index, 8));
-      card.setAttribute('aria-label', `Open ${entry.title} in ${entry.location.name}`);
 
       if (entry.cover_image) {
+        const frame = document.createElement('div');
+        frame.className = 'card-photo';
         const image = document.createElement('img');
-        image.className = 'card-image';
         image.src = entry.cover_image;
         image.alt = `${entry.location.name} - cover image`;
         image.loading = 'lazy';
         keepSize(image);
-        card.append(image);
+        frame.append(image);
+        card.append(frame);
       }
 
-      const body = document.createElement('span');
+      const body = document.createElement('div');
       body.className = 'card-body';
-
-      const title = document.createElement('span');
-      title.className = 'card-title';
-      title.lang = 'de';
-      title.textContent = entry.title;
-
-      const meta = document.createElement('span');
-      meta.className = 'card-meta';
-      const status = document.createElement('span');
-      status.className = `status status-${entry.status}`;
-      status.textContent = statusLabels[entry.status] || entry.status;
-      const where = document.createElement('span');
-      where.textContent = `${entry.location.name}, ${entry.location.country}`;
-      const date = document.createElement('time');
-      date.dateTime = entry.date;
-      date.textContent = formatDate(entry.date);
-      meta.append(status, where, date);
-
-      const summary = document.createElement('span');
-      summary.className = 'card-summary';
+      const title = document.createElement('h3');
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'card-open';
+      open.lang = 'de';
+      open.textContent = entry.title;
+      open.addEventListener('click', () => openEntry(entry));
+      title.append(open);
+      const summary = document.createElement('p');
       summary.lang = 'de';
       summary.textContent = entry.summary;
-
-      const tags = document.createElement('span');
-      tags.className = 'tags';
-      for (const tag of (entry.tags || []).slice(0, 3)) {
-        const item = document.createElement('span');
-        item.className = 'tag';
-        item.textContent = `#${tag}`;
-        tags.append(item);
-      }
-
-      const read = document.createElement('span');
-      read.className = 'card-read';
-      read.textContent = 'Read';
-
-      body.append(title, meta, summary, tags);
-      card.append(body, read);
-
-      card.addEventListener('click', () => openEntry(entry));
-      card.addEventListener('mouseenter', () => showPreview(entry, card));
-      card.addEventListener('focus', () => showPreview(entry, card));
+      body.append(createMeta(entry), title, summary);
+      card.append(body);
       return card;
+    }
+
+    function resetTools() {
+      state.query = '';
+      state.filter = 'alle';
+      document.getElementById('search').value = '';
+      document.getElementById('filter').value = 'alle';
+      render();
+      document.getElementById('search').focus({ preventScroll: true });
     }
 
     function render() {
       const entries = visibleEntries();
       const list = document.getElementById('entry-list');
       list.replaceChildren();
-      if (!entries.length) {
-        const empty = document.createElement('div');
-        empty.className = 'empty';
-        const message = document.createElement('p');
-        message.textContent = 'No matching entries found. Try another search or show all entries.';
-        const reset = document.createElement('button');
-        reset.type = 'button';
-        reset.className = 'filter reset-filters';
-        reset.textContent = 'Show all entries';
-        reset.addEventListener('click', () => {
-          state.query = '';
-          state.filter = 'alle';
-          document.getElementById('search').value = '';
-          for (const button of document.querySelectorAll('[data-filter]')) {
-            button.setAttribute('aria-pressed', String(button.dataset.filter === 'alle'));
-          }
-          render();
-          document.getElementById('search').focus({ preventScroll: true });
-        });
-        empty.append(message, reset);
-        list.append(empty);
-        preview.root.hidden = true;
+      if (entries.length) {
+        list.append(...newestFirst(entries).map(createCard));
       } else {
-        entries.forEach((entry, index) => list.append(createCard(entry, index)));
-        showPreview(entries[0], list.firstElementChild);
+        const empty = document.createElement('div');
+        empty.className = 'notice';
+        const message = document.createElement('p');
+        message.textContent = state.entries.length ? 'No matching stories. Try another search.' : 'No stories yet. The first one appears here when we set off.';
+        empty.append(message);
+        if (state.entries.length) {
+          const reset = document.createElement('button');
+          reset.type = 'button';
+          reset.className = 'button';
+          reset.textContent = 'Show all stories';
+          reset.addEventListener('click', resetTools);
+          empty.append(reset);
+        }
+        list.append(empty);
       }
 
-      const uniquePlaces = new Set(entries.map(entry => `${entry.location.lat},${entry.location.lng}`));
-      const uniqueCountries = new Set(entries.map(entry => entry.location.country_code));
-      document.getElementById('place-count').textContent = uniquePlaces.size;
-      document.getElementById('country-count').textContent = uniqueCountries.size;
-      document.getElementById('entry-count').textContent = entries.length;
-      document.getElementById('results-status').textContent = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} shown.`;
+      document.getElementById('results-status').textContent = `${entries.length} ${entries.length === 1 ? 'story' : 'stories'} shown.`;
       list.setAttribute('aria-busy', 'false');
-      document.getElementById('map-badge').textContent = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} on the map`;
       renderMap(entries);
     }
 
@@ -507,7 +358,7 @@
       }
 
       if (coordinates.length > 1) {
-        routeLine = L.polyline(coordinates, { color: accentColor(), weight: 4, opacity: .85, dashArray: '2 10', lineCap: 'round' }).addTo(map);
+        routeLine = L.polyline(coordinates, { color: accentColor(), weight: 3, lineCap: 'round' }).addTo(map);
       }
       fitMap(entries);
     }
@@ -515,8 +366,8 @@
     function fitMap(entries) {
       if (!map || !document.getElementById('map').clientWidth) return;
       const coordinates = entries.map(entry => [entry.location.lat, entry.location.lng]);
-      if (coordinates.length === 1) map.setView(coordinates[0], 9, { animate: false });
-      if (coordinates.length > 1) map.fitBounds(coordinates, { padding: [55, 55], maxZoom: 9, animate: false });
+      if (coordinates.length === 1) map.setView(coordinates[0], 6, { animate: false });
+      if (coordinates.length > 1) map.fitBounds(coordinates, { padding: [40, 40], maxZoom: 9, animate: false });
       if (!coordinates.length && state.data) {
         const { lat, lng } = state.data.trip.home;
         map.setView([lat, lng], 6, { animate: false });
@@ -539,23 +390,10 @@
       const article = document.createElement('article');
       article.className = 'article';
       article.lang = 'de';
-      const meta = document.createElement('div');
-      meta.className = 'card-meta';
-      const status = document.createElement('span');
-      status.className = `status status-${entry.status}`;
-      status.textContent = statusLabels[entry.status] || entry.status;
-      const date = document.createElement('time');
-      date.dateTime = entry.date;
-      date.textContent = formatDate(entry.date);
-      meta.append(status, date);
-
-      const location = document.createElement('div');
-      location.className = 'article-location';
-      location.textContent = `${entry.location.name}${entry.location.region ? `, ${entry.location.region}` : ''} · ${entry.location.country}`;
       const title = document.createElement('h2');
       title.id = 'article-title';
       title.textContent = entry.title;
-      article.append(meta, location, title);
+      article.append(createMeta(entry), title);
 
       for (const paragraphText of entry.body || []) {
         const paragraph = document.createElement('p');
@@ -611,72 +449,12 @@
       document.body.classList.add('dialog-open');
     }
 
-    const layout = document.querySelector('.layout');
-    const viewSwitcher = document.querySelector('.view-switcher');
-    const viewButtons = [...document.querySelectorAll('[data-view]')];
-    const mobileView = window.matchMedia('(max-width: 980px)');
-
-    function selectView(view, { scroll = true } = {}) {
-      layout.dataset.mobileView = view;
-      for (const button of viewButtons) {
-        button.setAttribute('aria-pressed', String(button.dataset.view === view));
-      }
-
-      if (view === 'map') {
-        requestAnimationFrame(() => {
-          map?.invalidateSize({ pan: false });
-          fitMap(visibleEntries());
-        });
-      }
-
-      if (scroll) {
-        const target = mobileView.matches ? layout : document.querySelector(view === 'map' ? '.map-shell' : '.journal');
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-      }
-    }
-
-    for (const button of viewButtons) {
-      button.addEventListener('click', () => selectView(button.dataset.view));
-    }
-
-    // Folder tabs and footer links that point at the journal or the map also switch the phone view.
-    for (const link of document.querySelectorAll('[data-view-link]')) {
-      link.addEventListener('click', event => {
-        if (!mobileView.matches) return;
-        event.preventDefault();
-        selectView(link.dataset.viewLink);
-      });
-    }
-
-    document.querySelector('.skip-link').addEventListener('click', () => selectView('journal', { scroll: false }));
     if (map && typeof ResizeObserver === 'function') {
       new ResizeObserver(() => {
         map.invalidateSize({ pan: false });
         fitMap(visibleEntries());
       }).observe(document.getElementById('map'));
     }
-
-    let swipeStartX = null;
-    let swipeStartY = null;
-    viewSwitcher.addEventListener('pointerdown', event => {
-      swipeStartX = event.clientX;
-      swipeStartY = event.clientY;
-    });
-    viewSwitcher.addEventListener('pointerup', event => {
-      if (swipeStartX === null) return;
-      const deltaX = event.clientX - swipeStartX;
-      const deltaY = event.clientY - swipeStartY;
-      if (Math.abs(deltaX) > 36 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
-        selectView(deltaX < 0 ? 'map' : 'journal');
-      }
-      swipeStartX = null;
-      swipeStartY = null;
-    });
-    viewSwitcher.addEventListener('pointercancel', () => {
-      swipeStartX = null;
-      swipeStartY = null;
-    });
 
     document.getElementById('dialog-close').addEventListener('click', () => document.getElementById('entry-dialog').close());
     document.getElementById('entry-dialog').addEventListener('close', () => document.body.classList.remove('dialog-open'));
@@ -687,46 +465,28 @@
       state.query = event.target.value.trim().toLocaleLowerCase('en-GB');
       render();
     });
-    document.getElementById('filters').addEventListener('click', event => {
-      const button = event.target.closest('[data-filter]');
-      if (!button) return;
-      state.filter = button.dataset.filter;
-      for (const item of document.querySelectorAll('[data-filter]')) item.setAttribute('aria-pressed', String(item === button));
+    document.getElementById('filter').addEventListener('change', event => {
+      state.filter = event.target.value;
       render();
     });
-
-    // Entrances: each part of a section rises in once as it scrolls into view. Without script nothing is hidden.
-    (function revealOnScroll() {
-      const items = [...document.querySelectorAll('[data-reveal]')];
-      if (!('IntersectionObserver' in window)) { for (const item of items) item.classList.add('in'); return; }
-      const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add('in');
-          observer.unobserve(entry.target);
-        }
-      }, { threshold: 0.12 });
-      for (const item of items) observer.observe(item);
-    })();
 
     async function init() {
       try {
         const response = await fetch('./data/entries.json', { cache: 'no-store' });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         state.data = await response.json();
-        state.entries = state.data.entries.filter(entry => entry.published).sort((a, b) => a.route_order - b.route_order);
+        state.entries = state.data.entries.filter(entry => entry.published);
+        document.getElementById('tools').hidden = state.entries.length < TOOLS_FROM;
         document.documentElement.lang = state.data.trip.locale?.split('-')[0] || 'en';
         document.title = state.data.trip.title;
         document.getElementById('trip-title').textContent = state.data.trip.title;
         document.getElementById('trip-subtitle').textContent = state.data.trip.subtitle;
-        const { lat, lng } = state.data.trip.home;
-        map?.setView([lat, lng], 6);
         render();
       } catch (error) {
         const list = document.getElementById('entry-list');
         list.replaceChildren();
         const message = document.createElement('p');
-        message.className = 'error';
+        message.className = 'notice';
         message.textContent = `The travel data could not be loaded: ${error.message}`;
         list.append(message);
         list.setAttribute('aria-busy', 'false');
