@@ -5,7 +5,7 @@ Ein datengetriebenes Elternzeit-Journal mit interaktiver Karte. Vom 8. Februar b
 Die Seite besteht aus zwei Teilen:
 
 - **Journal** (`index.html`): die Startseite mit allen Blogeinträgen und der Karte besuchter Orte.
-- **Reiseplan** (`plan.html`): die Karte des geplanten Roadtrips 2027. Sie ist über den Button „Route plan“ oben rechts im Journal erreichbar; der Button „← Journal“ führt zurück.
+- **Reiseplan** (`plan.html`): die Karte des geplanten Roadtrips 2027. Sie ist über den Link „Route plan“ in der Leiste oben im Journal erreichbar; der Button „← Journal“ führt zurück.
 
 ## Inhalte pflegen
 
@@ -97,8 +97,10 @@ Pushes auf `master` werden nach erfolgreicher Prüfung beider Skripte automatisc
 
 ## Gestaltung
 
-Die Seite nutzt statisches HTML, CSS und Leaflet. Die Schriftarten Bebas Neue (Überschriften) und EB Garamond (Fließtext) werden lokal aus `assets/fonts/` geladen; die jeweiligen SIL-OFL-Lizenzen liegen daneben. Gemeinsame Farben, Schriftgrößen und Abstände stehen in `tokens.css`, das Journal nutzt `design-system.css`, der Reiseplan `plan.css`. Die vier Fotos unter `assets/found/` stammen von Wikimedia Commons; Urheber und Lizenz stehen in `assets/found/credits.json`.
+Die Seite nutzt statisches HTML, CSS und Leaflet. Die Schriftarten Bricolage Grotesque (Überschriften) und Figtree (Fließtext) werden lokal aus `assets/fonts/` geladen; die jeweiligen SIL-OFL-Lizenzen liegen daneben. Gemeinsame Farben, Schriftgrößen und Abstände stehen in `tokens.css`, das Journal nutzt `design-system.css`, der Reiseplan `plan.css`. Die Fotos unter `assets/found/` stammen von Wikimedia Commons (zwei davon zeigt das Journal); Urheber und Lizenz stehen in `assets/found/credits.json`.
 
-Das Farbschema des Journals folgt zunächst der Systemeinstellung. Der Schalter „Dark theme“ speichert die eigene Auswahl lokal im Browser. Die Kartendarstellung wechselt passend zwischen CARTO Voyager und Dark Matter. Der Reiseplan hat ein eigenes dunkles Design.
+Das Farbschema folgt auf beiden Seiten zunächst der Systemeinstellung. Der Mond-/Sonnen-Schalter oben rechts speichert die eigene Auswahl lokal im Browser. Die Kartendarstellung wechselt passend zwischen CARTO Voyager und Dark Matter.
+
+Das Journal zeigt den neuesten Eintrag (höchste `route_order`) zuerst. Suche und Statusfilter erscheinen ab sechs veröffentlichten Einträgen (`TOOLS_FROM` in `index.html`).
 
 Die gestalterischen Entscheidungen und Prüfgrenzen sind in [`docs/design-review.md`](docs/design-review.md) dokumentiert.
