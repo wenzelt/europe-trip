@@ -1,15 +1,18 @@
 {
   "schema_version": 1,
   "trip": {
-    "title": "Our Parental Leave in Europe",
-    "subtitle": "8 February to 25 April 2027 – travelling by car, staying in Airbnbs, and making time for the places in between.",
-    "locale": "en-GB",
+    "title": "Unsere Elternzeit in Europa",
+    "subtitle": "Vom 8. Februar bis 25. April 2027 – mit dem Auto unterwegs, in Airbnbs zu Hause und mit Zeit für die Orte dazwischen.",
     "transport": "Car",
     "accommodation": "Airbnbs",
     "home": {
       "name": "Munich",
       "lat": 48.1351,
       "lng": 11.582
+    },
+    "en": {
+      "title": "Our Parental Leave in Europe",
+      "subtitle": "8 February to 25 April 2027 – travelling by car, staying in Airbnbs, and making time for the places in between."
     }
   },
   "entries": [
@@ -46,7 +49,31 @@
       ],
       "cover_image": "assets/posts/aufbruch-fuerteventura-nuernberg-2026-10-03/zugfahrt-nuernberg-2026-10-03.jpeg",
       "gallery": [],
-      "links": []
+      "links": [],
+      "en": {
+        "title": "Our Fuerteventura adventure begins",
+        "location": {
+          "name": "Nuremberg",
+          "region": "Bavaria",
+          "country": "Germany"
+        },
+        "summary": "We are on the train to Nuremberg with Emilia and Laura, setting off on our trip to Fuerteventura.",
+        "body": [
+          "Today we are on the train to Nuremberg. Emilia, Laura and I are travelling together: our trip to Fuerteventura begins.",
+          "We are still on the train, but the adventure has already started. We are keeping this first moment in a photo."
+        ],
+        "highlights": [
+          "Train ride to Nuremberg",
+          "Together with Emilia and Laura",
+          "The start of our trip to Fuerteventura"
+        ],
+        "tags": [
+          "Fuerteventura",
+          "Nuremberg",
+          "Train travel",
+          "Family"
+        ]
+      }
     }
   ]
 }

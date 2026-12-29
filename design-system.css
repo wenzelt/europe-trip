@@ -46,6 +46,12 @@ h2 { font-size: clamp(1.875rem, 1.5rem + 1.6vw, 3rem); }
   border: 0; border-radius: var(--radius); background: transparent;
   transition: background-color .18s var(--ease), transform .18s var(--ease);
 }
+.language-button {
+  min-width: var(--tap); height: var(--tap); padding: 0 10px;
+  border: 0; border-radius: var(--radius); background: transparent; font-weight: 500;
+  text-underline-offset: 6px; text-decoration-thickness: 2px;
+}
+.language-button .name-short { display: none; }
 .icon-sun, [data-theme="dark"] .icon-moon { display: none; }
 [data-theme="dark"] .icon-sun { display: block; }
 
@@ -56,10 +62,19 @@ h2 { font-size: clamp(1.875rem, 1.5rem + 1.6vw, 3rem); }
   height: var(--bar); padding: 0 calc(var(--margin) - 11px) 0 var(--margin);
   background: var(--bg);
 }
+.bar-actions { display: flex; align-items: center; }
 .bar nav { display: flex; gap: clamp(4px, 2vw, 16px); margin-left: -8px; }
 .bar nav a {
   display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 8px;
   font-weight: 500; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 2px;
+}
+
+@media (max-width: 379px) {
+  .language-button { padding: 0; }
+  .language-button .name-long { display: none; }
+  .language-button .name-short { display: inline; }
+  .bar nav { gap: 0; }
+  .bar nav a { padding: 0 6px; }
 }
 
 /* ---------- Hero: words, then the photograph to the foot of the first screen ---------- */
@@ -174,7 +189,7 @@ dialog::backdrop { background: rgb(9 20 26 / .72); }
 @media (hover: hover) {
   .button:hover { background: var(--accent-hover); }
   .icon-button:hover { background: var(--surface); }
-  .bar nav a:hover, .entry-card:hover .card-open { text-decoration-line: underline; }
+  .bar nav a:hover, .language-button:hover, .entry-card:hover .card-open { text-decoration-line: underline; }
   .entry-card:hover img { transform: scale(1.025); }
 }
 

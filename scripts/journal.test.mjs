@@ -11,26 +11,39 @@ const css = await read('design-system.css');
 const consts = html.match(/const TRIP_START[^\n]*\n(?:\s*const TRIP_(?:END|DAYS)[^\n]*\n)*/)?.[0] ?? '';
 const fn = html.match(/function tripStatus[\s\S]*?\n    }\n/)?.[0] ?? '';
 const tripStatus = new Function(`${consts}\n${fn}\nreturn tripStatus;`)();
+const words = new Function(`${html.match(/const TEXTS = \{[\s\S]*?\n    \};/)?.[0] ?? ''}\nreturn TEXTS;`)();
 const day = (y, m, d) => new Date(y, m - 1, d, 15);
 
+test('live status speaks German too', () => {
+  assert.equal(tripStatus(words.de, day(2027, 2, 1)), 'Abfahrt in 7 Tagen');
+  assert.equal(tripStatus(words.de, day(2027, 2, 7)), 'Abfahrt in 1 Tag');
+  assert.equal(tripStatus(words.de, day(2027, 2, 8)), 'Tag 1 von 76');
+  assert.equal(tripStatus(words.de, day(2027, 4, 25)), 'Wieder zu Hause');
+});
+
+test('both languages offer the same words', () => {
+  assert.deepEqual(Object.keys(words.de), Object.keys(words.en));
+  assert.deepEqual(Object.keys(words.de.statuses), Object.keys(words.en.statuses));
+});
+
 test('live status counts down to departure and is singular on the last day', () => {
-  assert.equal(tripStatus(day(2027, 2, 1)), 'Departure in 7 days');
-  assert.equal(tripStatus(day(2027, 2, 7)), 'Departure in 1 day');
+  assert.equal(tripStatus(words.en, day(2027, 2, 1)), 'Departure in 7 days');
+  assert.equal(tripStatus(words.en, day(2027, 2, 7)), 'Departure in 1 day');
 });
 
 test('live status shows Day N of 76 from 8 Feb to 24 Apr 2027', () => {
-  assert.equal(tripStatus(day(2027, 2, 8)), 'Day 1 of 76');
-  assert.equal(tripStatus(day(2027, 4, 24)), 'Day 76 of 76');
+  assert.equal(tripStatus(words.en, day(2027, 2, 8)), 'Day 1 of 76');
+  assert.equal(tripStatus(words.en, day(2027, 4, 24)), 'Day 76 of 76');
 });
 
 test('live status says Home again from 25 Apr 2027', () => {
-  assert.equal(tripStatus(day(2027, 4, 25)), 'Home again');
-  assert.equal(tripStatus(day(2028, 1, 1)), 'Home again');
+  assert.equal(tripStatus(words.en, day(2027, 4, 25)), 'Home again');
+  assert.equal(tripStatus(words.en, day(2028, 1, 1)), 'Home again');
 });
 
 test('hero keeps the title, the dates and a static live fallback without script', () => {
   assert.match(html, /<h1[^>]*id="trip-title"[^>]*>\s*Our Parental Leave\s+in Europe/);
-  assert.match(html, /class="dates">8 Feb – 25 Apr 2027</);
+  assert.match(html, /class="dates"[^>]*>8 Feb – 25 Apr 2027</);
   assert.match(html, /id="trip-live"[^>]*>[^<]+</);
 });
 

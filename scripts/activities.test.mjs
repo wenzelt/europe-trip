@@ -26,10 +26,11 @@ test('opening each stop replaces the list and renders proposals as text', () => 
     createElement: element,
     querySelector: element,
   };
-  const source = html.match(/function openPanel\(idx\) \{[\s\S]*?\n\}/)[0];
+  const source = html.match(/function fillPanel\(idx\) \{[\s\S]*?\n\}\n\nfunction openPanel\(idx\) \{[\s\S]*?\n\}/)[0];
   const openPanel = runInNewContext(`${source}; openPanel`, {
     STOPS: route, DETAILS: Object.fromEntries(route.map(stop => [stop.n, stop])),
-    document, stayLabel: () => '1 Nacht', showView() {}, highlightActiveMarker() {}, focusStop() {},
+    document, siteLanguage: { localize: stop => stop }, texts: () => ({ position: () => '' }), countryName: () => '',
+    stayLabel: () => '1 Nacht', showView() {}, highlightActiveMarker() {}, focusStop() {},
   });
   for (const [idx, stop] of route.entries()) {
     openPanel(idx);

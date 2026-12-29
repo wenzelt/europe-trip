@@ -32,6 +32,12 @@ a { color: inherit; }
   border: 0; border-radius: var(--radius); background: transparent;
   transition: background-color .18s var(--ease), transform .18s var(--ease);
 }
+.language-button {
+  min-width: var(--tap); height: var(--tap); padding: 0 10px;
+  border: 0; border-radius: var(--radius); background: transparent; font-weight: 500;
+  text-underline-offset: 6px; text-decoration-thickness: 2px;
+}
+.language-button .name-short { display: none; }
 .icon-sun, [data-theme="dark"] .icon-moon { display: none; }
 [data-theme="dark"] .icon-sun { display: block; }
 .back-link, .text-button {
@@ -41,6 +47,7 @@ a { color: inherit; }
 
 /* ── Bar, map, panel ── */
 #bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--margin) - 11px) 0 var(--margin); }
+.bar-actions { display: flex; align-items: center; }
 #map { grid-area: map; min-width: 0; isolation: isolate; }
 #panel { grid-area: panel; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px var(--margin) calc(28px + env(safe-area-inset-bottom)); }
 
@@ -107,7 +114,7 @@ a { color: inherit; }
 @media (hover: hover) {
   .button:hover:not(:disabled) { background: var(--accent-hover); }
   .icon-button:hover { background: var(--surface); }
-  .back-link:hover, .text-button:hover, #itinerary button:hover strong, .route-stop-picker button:hover { text-decoration: underline; }
+  .back-link:hover, .language-button:hover, .text-button:hover, #itinerary button:hover strong, .route-stop-picker button:hover { text-decoration: underline; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

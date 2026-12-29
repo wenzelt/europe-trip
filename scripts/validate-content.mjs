@@ -6,9 +6,33 @@ const errors = [];
 const allowedStatuses = new Set(['idee', 'geplant', 'unterwegs', 'besucht']);
 const ids = new Set();
 const routeOrders = new Set();
+const isText = value => typeof value === 'string' && value.trim().length > 0;
+
+// Every post is German with a complete English version in "en".
+function checkEnglish(entry, prefix) {
+  const { en } = entry;
+  if (!en) {
+    errors.push(`${prefix}.en fehlt: Jeder Eintrag braucht deutschen und englischen Text.`);
+    return;
+  }
+  for (const field of ['title', 'summary']) {
+    if (!isText(en[field])) errors.push(`${prefix}.en.${field} ist erforderlich.`);
+  }
+  if (!isText(en.location?.name) || !isText(en.location?.country)) errors.push(`${prefix}.en.location benötigt name und country.`);
+  if (entry.location?.region && !isText(en.location?.region)) errors.push(`${prefix}.en.location.region fehlt.`);
+  for (const field of ['body', 'highlights', 'tags']) {
+    if (!Array.isArray(en[field]) || !en[field].every(isText) || en[field].length !== entry[field]?.length) {
+      errors.push(`${prefix}.en.${field} braucht zu jedem deutschen Element genau eine englische Fassung.`);
+    }
+  }
+  if (en.summary === entry.summary || JSON.stringify(en.body) === JSON.stringify(entry.body)) {
+    errors.push(`${prefix}.en wiederholt den deutschen Text, statt ihn zu übersetzen.`);
+  }
+}
 
 if (data.schema_version !== 1) errors.push('schema_version muss 1 sein.');
 if (!data.trip?.title || !data.trip?.home) errors.push('trip.title und trip.home sind erforderlich.');
+if (!isText(data.trip?.en?.title) || !isText(data.trip?.en?.subtitle)) errors.push('trip.en.title und trip.en.subtitle sind erforderlich.');
 if (!Array.isArray(data.entries)) errors.push('entries muss ein Array sein.');
 
 for (const [index, entry] of (data.entries || []).entries()) {
@@ -35,8 +59,9 @@ for (const [index, entry] of (data.entries || []).entries()) {
   for (const field of ['highlights', 'tags', 'gallery', 'links']) {
     if (!Array.isArray(entry[field])) errors.push(`${prefix}.${field} muss ein Array sein.`);
   }
+  checkEnglish(entry, prefix);
   for (const link of (entry.links || [])) {
-    if (!link?.label || !/^https:\/\//.test(link.url || '')) errors.push(`${prefix}.links enthält keinen gültigen HTTPS-Link.`);
+    if (!link?.label || !link.label_en || !/^https:\/\//.test(link.url || '')) errors.push(`${prefix}.links braucht label, label_en und eine HTTPS-Adresse.`);
   }
 }
 

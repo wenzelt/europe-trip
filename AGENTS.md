@@ -1,8 +1,10 @@
 # AGENTS.md — Post creation playbook
 
-This repository is a German-language, data-driven parental-leave travel journal for 8 February through 25 April 2027. The public site is rendered by `index.html`; editorial content lives in `data/entries.json`.
+This repository is a bilingual (German and English), data-driven parental-leave travel journal for 8 February through 25 April 2027. The public site is rendered by `index.html`; editorial content lives in `data/entries.json`.
 
 These instructions apply to every agent that creates, edits, validates, or publishes a journal post.
+
+**Every post is written in German and in English.** Readers switch the language with the button at the top of the site. A post without a complete English version fails validation and cannot be published, and this applies to drafts too. Write both versions yourself, even when the user supplies only one language; do not ask them for a translation.
 
 ## Read before changing content
 
@@ -61,8 +63,11 @@ Ask a focused follow-up when any required fact is missing or ambiguous.
 
 ## Factual and editorial rules
 
-- Write in natural German.
-- Use a warm first-person-plural voice (“wir”) unless the user requests another perspective.
+- Write the post in natural German first, in the regular fields. Then write the English version in `en`.
+- The English version is natural British English, not a word-for-word translation. It states exactly the same facts: add nothing, leave nothing out.
+- Keep the same number and order of paragraphs, highlights, and tags in both languages.
+- When you edit a post, change both languages in the same commit.
+- Use a warm first-person-plural voice (“wir” / “we”) unless the user requests another perspective.
 - Keep the summary to one concise sentence.
 - Use one to four short body paragraphs.
 - Write two to five highlights when the prompt supports them.
@@ -89,14 +94,14 @@ Every entry requires decimal latitude and longitude.
 | Field | Rule |
 | --- | --- |
 | `id` | Unique lowercase kebab-case slug. Prefer `<activity-or-title>-<place>-<YYYY-MM-DD>`. Never change after publication. |
-| `title` | Short, specific, and natural German. |
+| `title` | Short, specific, and natural German. English version in `en.title`. |
 | `date` | Exact ISO date: `YYYY-MM-DD`. |
 | `status` | `idee`, `geplant`, `unterwegs`, or `besucht`. Completed activities are `besucht`. |
 | `published` | `true` for a requested published post; `false` for drafts. |
 | `route_order` | Unique positive integer controlling both marker numbering and route line order. |
 | `location.name` | User-facing city or public-place name. |
 | `location.region` | State, province, canton, or comparable region when known. |
-| `location.country` | German country name. |
+| `location.country` | German country name. English name in `en.location.country`. |
 | `location.country_code` | Two-letter uppercase country code. |
 | `location.lat/lng` | Verified decimal coordinates. |
 | `summary` | One-sentence card excerpt. |
@@ -105,7 +110,8 @@ Every entry requires decimal latitude and longitude.
 | `tags` | Two to five useful, non-duplicated labels. |
 | `cover_image` | Relative repository path or `null`. |
 | `gallery` | Relative repository image paths; may be empty. Do not repeat the cover unless intentional. |
-| `links` | Objects containing a label and an HTTPS URL; may be empty. |
+| `links` | Objects containing a German `label`, an English `label_en`, and an HTTPS `url`; may be empty. |
+| `en` | Required. Complete English version: `title`, `location` (`name`, `country`, and `region` when the post has one), `summary`, `body`, `highlights`, `tags`. Use common English place names (Nürnberg → Nuremberg, Sevilla → Seville). Coordinates, dates, status, and images are not repeated here. |
 
 ## Route-order rules
 
@@ -171,7 +177,21 @@ A city, municipality, or general neighborhood is sufficient for map placement.
   "tags": ["Bologna", "Italien", "Markt"],
   "cover_image": "assets/posts/marktbesuch-bologna-2027-02-12/bologna-markt.jpeg",
   "gallery": [],
-  "links": []
+  "links": [],
+  "en": {
+    "title": "A morning in Bologna",
+    "location": {
+      "name": "Bologna",
+      "region": "Emilia-Romagna",
+      "country": "Italy"
+    },
+    "summary": "A relaxed morning among arcades, market stalls and small discoveries.",
+    "body": [
+      "Today we explored Bologna on foot and let ourselves drift through the streets around the market."
+    ],
+    "highlights": ["Market visit", "A walk under the arcades"],
+    "tags": ["Bologna", "Italy", "Market"]
+  }
 }
 ```
 
@@ -192,6 +212,7 @@ Before committing:
    - IDs are unique and stable.
    - Route orders are unique and reflect journey order.
    - Required arrays exist even when empty.
+   - The English version in `en` is complete, reads naturally, and says the same as the German text.
    - Dates are exact and plausible.
    - Coordinates match the named general location.
    - Image paths exist and use exact casing.
@@ -223,6 +244,7 @@ A new post is complete only when:
 - The prompt’s facts are represented accurately.
 - Missing required information was resolved without guessing.
 - Metadata matches the schema.
+- The post is complete in German and in English.
 - Coordinates are verified and appropriately imprecise for privacy.
 - Images are optimized, sanitized, stored, and referenced correctly.
 - Validation succeeds.
@@ -236,4 +258,8 @@ The entire site documents the family’s parental-leave journey from 8 February 
 
 ## Route plan page
 
-`plan.html` is a separate page with the planned 2027 route. The journal links to it from the “Route plan” link in the top bar of `index.html`, and it links back with “← Journal”. Blog posts never touch `plan.html`; changing the route is a product change that must keep `node scripts/validate-plan.mjs` passing, including both navigation links.
+`plan.html` is a separate page with the planned 2027 route. The journal links to it from the “Route plan” link in the top bar of `index.html`, and it links back with “← Journal”. Blog posts never touch `plan.html`; changing the route is a product change that must keep `node scripts/validate-plan.mjs` passing, including both navigation links. Every stop in `ROUTE` holds its English `name`, `desc`, and `activities` in an `en` block; change both languages together.
+
+## Languages on the pages
+
+`language.js` switches both pages between German and English. Visitors start in their browser language, and their choice is remembered. Any new visible text or label needs both languages: `index.html` is written in English with the German text in `data-de` (or `data-de-alt`, `data-de-aria-label`, `data-de-placeholder`), `plan.html` in German with `data-en`. Text written by a script goes into `TEXTS` on that page. `node --test scripts/language.test.mjs` finds anything untranslated.
