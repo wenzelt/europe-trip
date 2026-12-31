@@ -269,6 +269,8 @@ A new post is complete only when:
 
 ## Project scope
 
+The family consists of Tom, Laura and their daughter Emilia. Use these names in posts when relevant.
+
 The entire site documents the family’s parental-leave journey from 8 February through 25 April 2027, using their own car and Airbnb-style accommodation. Do not reintroduce campervan or ferry assumptions unless the user explicitly changes the plan again.
 
 ## Route plan page
