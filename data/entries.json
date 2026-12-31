@@ -19,5 +19,106 @@
       "subtitle": "Del 8 de febrero al 25 de abril de 2027: viajamos en coche, dormimos en Airbnbs y dejamos tiempo para los lugares del camino."
     }
   },
-  "entries": []
+  "entries": [
+    {
+      "id": "neujahr-kronach-2026-12-31",
+      "title": "Jahreswechsel in Kronach",
+      "date": "2026-12-31",
+      "status": "besucht",
+      "published": true,
+      "route_order": 1,
+      "location": {
+        "name": "Kronach",
+        "region": "Bayern",
+        "country": "Deutschland",
+        "country_code": "DE",
+        "lat": 50.2411,
+        "lng": 11.3281
+      },
+      "summary": "Wir feiern den Jahreswechsel bei Lauras Großeltern in Kronach, bevor es morgen zum Skifahren in die Schweiz geht.",
+      "body": [
+        "Am 26. Dezember hat unsere Elternzeit begonnen – an dem Tag, an dem Amelia neun Monate alt geworden ist. Den Jahreswechsel verbringen wir bei Lauras Großeltern in Kronach in Bayern.",
+        "In den letzten Tagen haben wir noch einige Besorgungen auf den letzten Drücker gemacht, den Regen beobachtet und die Wettervorhersage für diese Woche sowie das Wetter der vergangenen Tage angeschaut. Das Wetter war mies: Regen, kurze Tage und Temperaturen zwischen vier und zehn Grad.",
+        "Die neun Monate alte Amelia hatte mit Uli, Sylvia, Sonia, Gerhard, Jon und Marion viel Spaß.",
+        "Morgen geht es weiter in die Schweiz zum Skifahren."
+      ],
+      "highlights": [
+        "Jahreswechsel bei Lauras Großeltern",
+        "Amelias neunter Monat",
+        "Letzte Besorgungen und viel Regen",
+        "Zeit mit der Familie",
+        "Morgen zum Skifahren in die Schweiz"
+      ],
+      "tags": [
+        "Kronach",
+        "Bayern",
+        "Familie",
+        "Elternzeit",
+        "Jahreswechsel"
+      ],
+      "cover_image": "assets/posts/neujahr-kronach-2026-12-31/festung-kronach-2026-12-31.jpeg",
+      "gallery": [
+        "assets/posts/neujahr-kronach-2026-12-31/schwimmbad-amelia-kronach-2026-12-31.jpeg"
+      ],
+      "links": [],
+      "en": {
+        "title": "New Year in Kronach",
+        "location": {
+          "name": "Kronach",
+          "region": "Bavaria",
+          "country": "Germany"
+        },
+        "summary": "We're seeing in the New Year with Laura's grandparents in Kronach before heading to Switzerland to ski tomorrow.",
+        "body": [
+          "Our parental leave began on 26 December, the day Amelia turned nine months old. We're spending New Year with Laura's grandparents in Kronach in Bavaria.",
+          "Over the past few days we've made some last-minute purchases, watched the rain and looked at the forecast for this week as well as the weather from previous days. The weather has been grim: rain, short days and temperatures between four and ten degrees.",
+          "Amelia, who is now nine months old, had great fun with Uli, Sylvia, Sonia, Gerhard, Jon and Marion.",
+          "Tomorrow we're heading to Switzerland for some skiing."
+        ],
+        "highlights": [
+          "New Year with Laura's grandparents",
+          "Amelia's ninth month",
+          "Last-minute shopping and plenty of rain",
+          "Time with the family",
+          "Off to Switzerland to ski tomorrow"
+        ],
+        "tags": [
+          "Kronach",
+          "Bavaria",
+          "Family",
+          "Parental leave",
+          "New Year"
+        ]
+      },
+      "es": {
+        "title": "Fin de año en Kronach",
+        "location": {
+          "name": "Kronach",
+          "region": "Baviera",
+          "country": "Alemania"
+        },
+        "summary": "Pasamos el fin de año con los abuelos de Laura en Kronach antes de salir mañana hacia Suiza para esquiar.",
+        "body": [
+          "Nuestro permiso parental empezó el 26 de diciembre, el día en que Amelia cumplió nueve meses. Pasamos el fin de año con los abuelos de Laura en Kronach, en Baviera.",
+          "Estos últimos días hemos hecho algunas compras de última hora, hemos mirado la lluvia y hemos consultado el pronóstico para esta semana y el tiempo de los días anteriores. El tiempo ha sido malísimo: lluvia, días cortos y temperaturas de entre cuatro y diez grados.",
+          "Amelia, que ya tiene nueve meses, se lo pasó muy bien con Uli, Sylvia, Sonia, Gerhard, Jon y Marion.",
+          "Mañana salimos hacia Suiza para esquiar."
+        ],
+        "highlights": [
+          "Fin de año con los abuelos de Laura",
+          "El noveno mes de Amelia",
+          "Compras de última hora y mucha lluvia",
+          "Tiempo con la familia",
+          "Mañana a esquiar a Suiza"
+        ],
+        "tags": [
+          "Kronach",
+          "Baviera",
+          "Familia",
+          "Permiso parental",
+          "Fin de año"
+        ]
+      }
+    }
+  ]
 }
